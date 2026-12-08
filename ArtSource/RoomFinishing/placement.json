@@ -3,7 +3,7 @@
   "items": [
     {
       "name": "RoomFinish_柜内旧书_右上_01",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_01",
       "pos": [
         -2878,
         904.86094,
@@ -24,7 +24,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_右上_02",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_02",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_02",
       "pos": [
         -2878,
         908.2483599999999,
@@ -45,7 +45,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_右上_03",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_03",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_03",
       "pos": [
         -2878,
         911.6284649999999,
@@ -66,7 +66,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_右上_04",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_04",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_04",
       "pos": [
         -2878,
         915.3598999999999,
@@ -87,7 +87,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_右上_05",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_01",
       "pos": [
         -2878,
         919.0986499999999,
@@ -108,7 +108,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_右上_06",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_02",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_02",
       "pos": [
         -2878,
         922.4860699999998,
@@ -129,7 +129,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_右上_07",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_03",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_03",
       "pos": [
         -2878,
         925.8661749999998,
@@ -150,7 +150,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_右上_08",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_04",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_04",
       "pos": [
         -2878,
         929.5976099999998,
@@ -171,7 +171,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_左上_01",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_01",
       "pos": [
         -2878,
         780.899824,
@@ -192,7 +192,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_左上_02",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_02",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_02",
       "pos": [
         -2878,
         784.3774559999999,
@@ -213,7 +213,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_左上_03",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_03",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_03",
       "pos": [
         -2878,
         787.8475639999999,
@@ -234,7 +234,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_左上_04",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_04",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_04",
       "pos": [
         -2878,
         791.6790399999999,
@@ -255,7 +255,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_左上_05",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_01",
       "pos": [
         -2878,
         795.5180399999999,
@@ -276,7 +276,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_左上_06",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_02",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_02",
       "pos": [
         -2878,
         798.9956719999999,
@@ -297,7 +297,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_左中_01",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_01",
       "pos": [
         -2878,
         780.977592,
@@ -318,7 +318,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_左中_02",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_02",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_02",
       "pos": [
         -2878,
         784.6356480000001,
@@ -339,7 +339,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_左中_03",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_03",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_03",
       "pos": [
         -2878,
         788.2857620000001,
@@ -360,7 +360,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_左中_04",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_04",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_04",
       "pos": [
         -2878,
         792.3173200000001,
@@ -381,7 +381,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_左中_05",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_01",
       "pos": [
         -2878,
         796.3568200000001,
@@ -402,7 +402,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_左中_06",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_02",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_02",
       "pos": [
         -2878,
         800.0148760000002,
@@ -423,7 +423,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_左下_01",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_01",
       "pos": [
         -2878,
         782.516476,
@@ -444,7 +444,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_左下_02",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_02",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_02",
       "pos": [
         -2878,
         786.2647440000001,
@@ -465,7 +465,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_左下_03",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_03",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_03",
       "pos": [
         -2878,
         790.004861,
@@ -486,7 +486,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_左下_04",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_04",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_04",
       "pos": [
         -2878,
         794.13646,
@@ -507,7 +507,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_左下_05",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_01",
       "pos": [
         -2878,
         798.27621,
@@ -528,7 +528,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_右中_01",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_01",
       "pos": [
         -2878,
         926.36094,
@@ -549,7 +549,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_右中_02",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_02",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_02",
       "pos": [
         -2878,
         929.7483599999999,
@@ -570,7 +570,7 @@
     },
     {
       "name": "RoomFinish_柜内旧书_右中_03",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_03",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_03",
       "pos": [
         -2878,
         933.1284649999999,
@@ -591,7 +591,7 @@
     },
     {
       "name": "RoomFinish_柜内横摞旧书_1",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_01",
       "pos": [
         -2865,
         906,
@@ -612,7 +612,7 @@
     },
     {
       "name": "RoomFinish_柜内横摞旧书_2",
-      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_02",
+      "path": "/Game/Art/Generated/shinei/SM_AgedRoomBook_02",
       "pos": [
         -2865,
         906,

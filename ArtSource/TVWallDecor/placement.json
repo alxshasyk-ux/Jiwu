@@ -1,0 +1,418 @@
+[
+  {
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_246",
+    "label": "TVWallDecor_旧木隔板",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedTVWallShelf",
+    "location": [
+      -2850,
+      1139,
+      351
+    ],
+    "rotation_pitch_yaw_roll": [
+      0,
+      -90,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "bounds": [
+      [
+        -2860.0,
+        1139.0,
+        341.875
+      ],
+      [
+        10.5,
+        44.0,
+        10.375
+      ]
+    ]
+  },
+  {
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_251",
+    "label": "TVWallDecor_褪色塑料花",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedFadedPlasticFlowerVase",
+    "location": [
+      -2861,
+      1166,
+      352.3
+    ],
+    "rotation_pitch_yaw_roll": [
+      0,
+      -90,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "bounds": [
+      [
+        -2862.5,
+        1165.5,
+        375.64579277038575
+      ],
+      [
+        10.495648384094238,
+        18.495649337768555,
+        23.345792770385742
+      ]
+    ]
+  },
+  {
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_254",
+    "label": "TVWallDecor_旧磁带_01",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedMusicCassette",
+    "location": [
+      -2859,
+      1107,
+      352.3
+    ],
+    "rotation_pitch_yaw_roll": [
+      0,
+      -90,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "bounds": [
+      [
+        -2859.189999997616,
+        1107.0,
+        355.8999999046326
+      ],
+      [
+        1.0899999737739563,
+        5.349999904632568,
+        3.5999999046325684
+      ]
+    ]
+  },
+  {
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_256",
+    "label": "TVWallDecor_旧磁带_02",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedMusicCassette",
+    "location": [
+      -2858.6,
+      1119,
+      352.3
+    ],
+    "rotation_pitch_yaw_roll": [
+      0,
+      -87,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "bounds": [
+      [
+        -2858.7897396092226,
+        1118.9900561684385,
+        355.8999999046326
+      ],
+      [
+        1.3685035276012059,
+        5.399714106632473,
+        3.5999999046325684
+      ]
+    ]
+  },
+  {
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_257",
+    "label": "TVWallDecor_旧磁带_03",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedMusicCassette",
+    "location": [
+      -2859.4,
+      1131,
+      352.3
+    ],
+    "rotation_pitch_yaw_roll": [
+      0,
+      -92,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "bounds": [
+      [
+        -2859.589884254751,
+        1131.0066309042902,
+        355.8999999046326
+      ],
+      [
+        1.2760482792709809,
+        5.384781279733261,
+        3.5999999046325684
+      ]
+    ]
+  },
+  {
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_258",
+    "label": "TVWallDecor_旧歌星杂志_下",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedMusicMagazine",
+    "location": [
+      -2861,
+      1148,
+      352.3
+    ],
+    "rotation_pitch_yaw_roll": [
+      0,
+      -90,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "bounds": [
+      [
+        -2861.0,
+        1148.0250000953674,
+        352.7999999757856
+      ],
+      [
+        11.300000190734863,
+        8.724999904632568,
+        0.5499999765306711
+      ]
+    ]
+  },
+  {
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_259",
+    "label": "TVWallDecor_旧歌星杂志_上",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedMusicMagazine",
+    "location": [
+      -2861.8,
+      1148,
+      353.4
+    ],
+    "rotation_pitch_yaw_roll": [
+      0,
+      -84,
+      0
+    ],
+    "scale": [
+      0.96,
+      0.96,
+      0.96
+    ],
+    "bounds": [
+      [
+        -2861.8025086926887,
+        1148.02386861654,
+        353.87999997675416
+      ],
+      [
+        11.66410410181743,
+        9.464040093220774,
+        0.5279999774694488
+      ]
+    ]
+  },
+  {
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_260",
+    "label": "TVWallDecor_旧藤编收纳篮",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedWickerSewingBasket",
+    "location": [
+      -2925,
+      1211,
+      160
+    ],
+    "rotation_pitch_yaw_roll": [
+      0,
+      -90,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "bounds": [
+      [
+        -2925.0,
+        1211.0,
+        175.70410408079624
+      ],
+      [
+        16.5672550201416,
+        23.58268165588379,
+        15.944505080580711
+      ]
+    ]
+  },
+  {
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_261",
+    "label": "TVWallDecor_篮沿旧花布",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedBasketFloralCloth",
+    "location": [
+      -2925,
+      1211,
+      160
+    ],
+    "rotation_pitch_yaw_roll": [
+      0,
+      -90,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "bounds": [
+      [
+        -2926.999994277954,
+        1211.0,
+        172.82648995518684
+      ],
+      [
+        14.999994277954102,
+        17.0,
+        13.616775959730148
+      ]
+    ]
+  },
+  {
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_262",
+    "label": "TVWallDecor_旧毛线团_粉",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedLooseYarnBall",
+    "location": [
+      -2920,
+      1205,
+      182
+    ],
+    "rotation_pitch_yaw_roll": [
+      0,
+      20,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "bounds": [
+      [
+        -2920.0,
+        1205.0,
+        186.0
+      ],
+      [
+        5.511365130147169,
+        5.511365130147169,
+        4.0
+      ]
+    ]
+  },
+  {
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_263",
+    "label": "TVWallDecor_旧毛线团_米白",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedLooseYarnBall",
+    "location": [
+      -2924,
+      1216,
+      181
+    ],
+    "rotation_pitch_yaw_roll": [
+      0,
+      -10,
+      0
+    ],
+    "scale": [
+      0.88,
+      0.88,
+      0.88
+    ],
+    "bounds": [
+      [
+        -2924.0,
+        1216.0,
+        184.52
+      ],
+      [
+        4.383597436132732,
+        4.383597436132732,
+        3.5200000000000102
+      ]
+    ]
+  },
+  {
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_264",
+    "label": "TVWallDecor_电视旁旧蒲扇",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedPalmHandFan",
+    "location": [
+      -2864,
+      1110,
+      255.2
+    ],
+    "rotation_pitch_yaw_roll": [
+      0,
+      -90,
+      -12
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "bounds": [
+      [
+        -2868.0386164720903,
+        1110.0,
+        273.3344444387751
+      ],
+      [
+        4.64506798920911,
+        11.179877281188965,
+        18.3381978997421
+      ]
+    ]
+  },
+  {
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_265",
+    "label": "TVWallDecor_旧遥控器",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedTVRemote",
+    "location": [
+      -2900,
+      1102,
+      255.2
+    ],
+    "rotation_pitch_yaw_roll": [
+      0,
+      -12,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "bounds": [
+      [
+        -2900.0,
+        1102.0,
+        256.0149999976158
+      ],
+      [
+        3.6073066039803052,
+        7.304438934849713,
+        0.8149999976158142
+      ]
+    ]
+  }
+]
