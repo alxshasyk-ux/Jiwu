@@ -1,0 +1,469 @@
+[
+  {
+    "label": "RoomSoft_梳妆台角落旧粉行李箱_立放",
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_149",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedSuitcase_DustyPink.SM_AgedSuitcase_DustyPink",
+    "location": [
+      -2939.0,
+      1414.0,
+      188.00420654296875
+    ],
+    "rotation_roll_pitch_yaw": [
+      90.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.12,
+      1.12,
+      1.12
+    ],
+    "bounds": [
+      [
+        -2939.7645600891115,
+        1424.3154501277209,
+        187.21329711914063
+      ],
+      [
+        34.016542510986255,
+        10.445428778529276,
+        27.06329711914063
+      ]
+    ],
+    "materials": [
+      "/Game/Art/Generated/shinei/MI_AgedSuitcase_DustyPink.MI_AgedSuitcase_DustyPink"
+    ]
+  },
+  {
+    "label": "RoomSoft_梳妆台角落浅粉行李箱_平放",
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_244",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedSuitcase_FadedBlush.SM_AgedSuitcase_FadedBlush",
+    "location": [
+      -2940.0,
+      1370.0,
+      160.24632346443832
+    ],
+    "rotation_roll_pitch_yaw": [
+      0.0,
+      0.0,
+      -14.0
+    ],
+    "scale": [
+      0.83,
+      0.83,
+      0.83
+    ],
+    "bounds": [
+      [
+        -2940.4079680324153,
+        1370.705781503296,
+        167.89080882694572
+      ],
+      [
+        29.31182791777519,
+        25.558625734914813,
+        7.74080882694571
+      ]
+    ],
+    "materials": [
+      "/Game/Art/Generated/shinei/MI_AgedSuitcase_FadedBlush.MI_AgedSuitcase_FadedBlush"
+    ]
+  },
+  {
+    "label": "RoomSoft_床头鼓起的旧棉枕",
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_245",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedPlumpSleepingPillow.SM_AgedPlumpSleepingPillow",
+    "location": [
+      -3234.0,
+      749.0,
+      216.4
+    ],
+    "rotation_roll_pitch_yaw": [
+      0.0,
+      0.0,
+      -3.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bounds": [
+      [
+        -3234.0,
+        749.0,
+        216.4
+      ],
+      [
+        28.451972224684596,
+        18.042742861056468,
+        7.074139595031738
+      ]
+    ],
+    "materials": [
+      "/Game/Art/Generated/shinei/MI_Softgoods_IvoryCotton.MI_Softgoods_IvoryCotton",
+      "/Game/Art/Generated/shinei/MI_Keepsake_IvoryPaint.MI_Keepsake_IvoryPaint"
+    ]
+  },
+  {
+    "label": "RoomSoft_床头靠墙小花枕",
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_246",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedRoseSmallCushion.SM_AgedRoseSmallCushion",
+    "location": [
+      -3258.0,
+      778.0,
+      226.0
+    ],
+    "rotation_roll_pitch_yaw": [
+      60.0,
+      0.0,
+      90.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bounds": [
+      [
+        -3258.0,
+        778.0,
+        226.0
+      ],
+      [
+        12.394491763676797,
+        17.6200008392334,
+        15.885499160302032
+      ]
+    ],
+    "materials": [
+      "/Game/Art/Generated/shinei/MI_Softgoods_RoseCotton.MI_Softgoods_RoseCotton",
+      "/Game/Art/Generated/shinei/MI_Keepsake_IvoryPaint.MI_Keepsake_IvoryPaint"
+    ]
+  },
+  {
+    "label": "RoomSoft_床上翻折褶皱旧厚被",
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_247",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedRumpledCottonQuilt.SM_AgedRumpledCottonQuilt",
+    "location": [
+      -3223.0,
+      837.0,
+      211.0
+    ],
+    "rotation_roll_pitch_yaw": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bounds": [
+      [
+        -3223.360191345215,
+        837.0004959106445,
+        211.26276397705078
+      ],
+      [
+        45.639808654785156,
+        66.42110443115234,
+        19.41498374938965
+      ]
+    ],
+    "materials": [
+      "/Game/Art/Generated/shinei/MI_Softgoods_RoseCotton.MI_Softgoods_RoseCotton",
+      "/Game/Art/Generated/shinei/MI_Softgoods_IvoryCotton.MI_Softgoods_IvoryCotton",
+      "/Game/Art/Generated/shinei/MI_Keepsake_RosePaint.MI_Keepsake_RosePaint"
+    ]
+  },
+  {
+    "label": "RoomSoft_沙发旧粉花抱枕",
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_248",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedFloralSofaCushion.SM_AgedFloralSofaCushion",
+    "location": [
+      -3256.0,
+      992.0,
+      222.298538536767
+    ],
+    "rotation_roll_pitch_yaw": [
+      66.0,
+      3.1805547185895103e-15,
+      87.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bounds": [
+      [
+        -3256.0,
+        992.0,
+        222.298538536767
+      ],
+      [
+        15.047815934773098,
+        21.323807690784292,
+        20.598538536767023
+      ]
+    ],
+    "materials": [
+      "/Game/Art/Generated/shinei/MI_Softgoods_RoseCotton.MI_Softgoods_RoseCotton",
+      "/Game/Art/Generated/shinei/MI_Keepsake_IvoryPaint.MI_Keepsake_IvoryPaint"
+    ]
+  },
+  {
+    "label": "RoomSoft_沙发米色旧抱枕",
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_249",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedFloralSofaCushion.SM_AgedFloralSofaCushion",
+    "location": [
+      -3256.0,
+      1137.0,
+      220.51689631858943
+    ],
+    "rotation_roll_pitch_yaw": [
+      61.0,
+      1.2722218874358041e-14,
+      98.0
+    ],
+    "scale": [
+      0.91,
+      0.91,
+      0.91
+    ],
+    "bounds": [
+      [
+        -3256.0,
+        1137.0,
+        220.51689631858943
+      ],
+      [
+        16.366197188344813,
+        20.51468940979362,
+        18.51689631858943
+      ]
+    ],
+    "materials": [
+      "/Game/Art/Generated/shinei/MI_Softgoods_IvoryCotton.MI_Softgoods_IvoryCotton",
+      "/Game/Art/Generated/shinei/MI_Keepsake_IvoryPaint.MI_Keepsake_IvoryPaint"
+    ]
+  },
+  {
+    "label": "RoomSoft_沙发随手放的小枕",
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_250",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedRoseSmallCushion.SM_AgedRoseSmallCushion",
+    "location": [
+      -3226.0,
+      1011.0,
+      211.48750611919579
+    ],
+    "rotation_roll_pitch_yaw": [
+      8.0,
+      0.0,
+      18.0
+    ],
+    "scale": [
+      0.85,
+      0.85,
+      0.85
+    ],
+    "bounds": [
+      [
+        -3226.0,
+        1011.0,
+        211.48750611919579
+      ],
+      [
+        18.380879157340132,
+        17.360232264275794,
+        6.4875061191957855
+      ]
+    ],
+    "materials": [
+      "/Game/Art/Generated/shinei/MI_Softgoods_LilacThrow.MI_Softgoods_LilacThrow",
+      "/Game/Art/Generated/shinei/MI_Keepsake_IvoryPaint.MI_Keepsake_IvoryPaint"
+    ]
+  },
+  {
+    "label": "RoomSoft_沙发前沿垂下的旧披毯",
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_251",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedDrapedSofaThrow.SM_AgedDrapedSofaThrow",
+    "location": [
+      -3228.0,
+      1111.0,
+      207.0
+    ],
+    "rotation_roll_pitch_yaw": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bounds": [
+      [
+        -3229.8554859161377,
+        1110.376413345337,
+        201.0083131790161
+      ],
+      [
+        27.144514083862305,
+        40.5610408782959,
+        27.63453769683838
+      ]
+    ],
+    "materials": [
+      "/Game/Art/Generated/shinei/MI_Softgoods_LilacThrow.MI_Softgoods_LilacThrow",
+      "/Game/Art/Generated/shinei/MI_Softgoods_IvoryCotton.MI_Softgoods_IvoryCotton"
+    ]
+  },
+  {
+    "label": "RoomSoft_沙发上的旧布提包",
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_252",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedSoftCanvasHandbag.SM_AgedSoftCanvasHandbag",
+    "location": [
+      -3220.0,
+      1059.0,
+      205.6
+    ],
+    "rotation_roll_pitch_yaw": [
+      0.0,
+      0.0,
+      -22.0
+    ],
+    "scale": [
+      0.69,
+      0.69,
+      0.69
+    ],
+    "bounds": [
+      [
+        -3219.3160125375803,
+        1058.337289616949,
+        218.18500366210938
+      ],
+      [
+        10.325999641651833,
+        6.994842500261939,
+        12.585003662109386
+      ]
+    ],
+    "materials": [
+      "/Game/Art/Generated/shinei/MI_Softgoods_OldCanvas.MI_Softgoods_OldCanvas",
+      "/Game/Art/Generated/shinei/MI_RoomFinishing_Walnut.MI_RoomFinishing_Walnut"
+    ]
+  },
+  {
+    "label": "RoomSoft_床边墙上旧木挂钩",
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_253",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedWoodenWallPegRail.SM_AgedWoodenWallPegRail",
+    "location": [
+      -3271.0,
+      837.0,
+      334.0
+    ],
+    "rotation_roll_pitch_yaw": [
+      -0.0,
+      0.0,
+      90.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bounds": [
+      [
+        -3267.4499999284744,
+        837.0,
+        334.0
+      ],
+      [
+        4.7500001192092896,
+        34.0,
+        3.5
+      ]
+    ],
+    "materials": [
+      "/Game/Art/Generated/shinei/MI_RoomFinishing_Walnut.MI_RoomFinishing_Walnut",
+      "/Game/Art/Generated/shinei/MI_Keepsake_OldBrass.MI_Keepsake_OldBrass"
+    ]
+  },
+  {
+    "label": "RoomSoft_墙钩上褪色旧围巾",
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_254",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedHangingFloralScarf.SM_AgedHangingFloralScarf",
+    "location": [
+      -3267.0,
+      862.0,
+      335.0
+    ],
+    "rotation_roll_pitch_yaw": [
+      -0.0,
+      0.0,
+      90.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bounds": [
+      [
+        -3263.9012509584427,
+        860.8622479438782,
+        297.1919779777527
+      ],
+      [
+        2.596664071083069,
+        11.637752056121826,
+        39.19781446456909
+      ]
+    ],
+    "materials": [
+      "/Game/Art/Generated/shinei/MI_Softgoods_SageScarf.MI_Softgoods_SageScarf",
+      "/Game/Art/Generated/shinei/MI_Softgoods_IvoryCotton.MI_Softgoods_IvoryCotton"
+    ]
+  },
+  {
+    "label": "RoomSoft_墙钩上的旧帆布包",
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_255",
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedSoftCanvasHandbag.SM_AgedSoftCanvasHandbag",
+    "location": [
+      -3261.0,
+      828.0,
+      294.0
+    ],
+    "rotation_roll_pitch_yaw": [
+      -0.0,
+      0.0,
+      90.0
+    ],
+    "scale": [
+      1.1,
+      1.1,
+      1.1
+    ],
+    "bounds": [
+      [
+        -3260.4289116382597,
+        829.406784915924,
+        314.06304931640625
+      ],
+      [
+        5.800506401062194,
+        15.41100025177002,
+        20.06304931640625
+      ]
+    ],
+    "materials": [
+      "/Game/Art/Generated/shinei/MI_Softgoods_OldCanvas.MI_Softgoods_OldCanvas",
+      "/Game/Art/Generated/shinei/MI_RoomFinishing_Walnut.MI_RoomFinishing_Walnut"
+    ]
+  }
+]
