@@ -1,0 +1,71 @@
+[
+  {
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedBasketFloralCloth",
+    "slots": [
+      "Cloth"
+    ]
+  },
+  {
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedFadedPlasticFlowerVase",
+    "slots": [
+      "Vase",
+      "Stem",
+      "Leaf",
+      "CreamFlower",
+      "Rose"
+    ]
+  },
+  {
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedLooseYarnBall",
+    "slots": [
+      "Yarn",
+      "Thread"
+    ]
+  },
+  {
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedMusicCassette",
+    "slots": [
+      "TapeCase",
+      "TapeBody",
+      "Label",
+      "Ink"
+    ]
+  },
+  {
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedMusicMagazine",
+    "slots": [
+      "Pages",
+      "Cover",
+      "Binding"
+    ]
+  },
+  {
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedPalmHandFan",
+    "slots": [
+      "WickerDark",
+      "Palm"
+    ]
+  },
+  {
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedTVRemote",
+    "slots": [
+      "RemoteBody",
+      "Button",
+      "Power"
+    ]
+  },
+  {
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedTVWallShelf",
+    "slots": [
+      "Wood",
+      "Metal"
+    ]
+  },
+  {
+    "mesh": "/Game/Art/Generated/shinei/SM_AgedWickerSewingBasket",
+    "slots": [
+      "WickerDark",
+      "WickerLight"
+    ]
+  }
+]
