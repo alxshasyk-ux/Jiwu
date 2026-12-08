@@ -1,0 +1,6 @@
+{
+  "method": "Built-in image_gen",
+  "texture": "T_AgedIvoryLace_Source.png",
+  "prompt": "Create ONE square seamless RGBA game material texture: an antique white crocheted lace cloth used to cover a refrigerator in a modest 1990s Hong Kong apartment. Dense delicate cotton crochet, many small floral rosettes, connected diamonds and looping fine yarn stitches, clearly visible TRUE TRANSPARENT holes between the white ivory threads. About 10 to 14 repeating flower rosettes across the image. The yarn remains recognizably off-white / ivory, slightly yellowed from age, dusty grey discoloration and a few very subtle old tea-colored marks, NOT brown paper and not heavy black mold. Flat orthographic textile scan / albedo, neutral even light, no shadows, no perspective, no folds baked in, NO room, no refrigerator, no objects, no people, no writing, no outer frame. Seamlessly tileable pattern in both axes, lace fills the whole canvas; all gaps are genuine transparency, never a printed black or grey background. Fine old-fashioned domestic needlework, softly worn and matte, not glossy, new or luxurious.",
+  "destination": "/Game/Art/Generated/shinei"
+}

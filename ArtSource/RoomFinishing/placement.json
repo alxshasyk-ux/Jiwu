@@ -1,0 +1,794 @@
+{
+  "map": "/Game/Maps/hzl",
+  "items": [
+    {
+      "name": "RoomFinish_柜内旧书_右上_01",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "pos": [
+        -2878,
+        904.86094,
+        338.5
+      ],
+      "rot": [
+        0,
+        89.3,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.82,
+        0.82
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_193"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_右上_02",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_02",
+      "pos": [
+        -2878,
+        908.2483599999999,
+        338.5
+      ],
+      "rot": [
+        0,
+        90.0,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.82,
+        0.865
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_195"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_右上_03",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_03",
+      "pos": [
+        -2878,
+        911.6284649999999,
+        338.5
+      ],
+      "rot": [
+        0,
+        90.7,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.82,
+        0.9099999999999999
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_197"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_右上_04",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_04",
+      "pos": [
+        -2878,
+        915.3598999999999,
+        338.5
+      ],
+      "rot": [
+        0,
+        89.3,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.82,
+        0.955
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_199"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_右上_05",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "pos": [
+        -2878,
+        919.0986499999999,
+        338.5
+      ],
+      "rot": [
+        0,
+        90.0,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.82,
+        0.82
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_201"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_右上_06",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_02",
+      "pos": [
+        -2878,
+        922.4860699999998,
+        338.5
+      ],
+      "rot": [
+        0,
+        90.7,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.82,
+        0.865
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_203"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_右上_07",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_03",
+      "pos": [
+        -2878,
+        925.8661749999998,
+        338.5
+      ],
+      "rot": [
+        0,
+        89.3,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.82,
+        0.9099999999999999
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_204"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_右上_08",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_04",
+      "pos": [
+        -2878,
+        929.5976099999998,
+        338.5
+      ],
+      "rot": [
+        0,
+        90.0,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.82,
+        0.955
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_206"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_左上_01",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "pos": [
+        -2878,
+        780.899824,
+        338.5
+      ],
+      "rot": [
+        0,
+        89.3,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.82,
+        0.82
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_207"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_左上_02",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_02",
+      "pos": [
+        -2878,
+        784.3774559999999,
+        338.5
+      ],
+      "rot": [
+        0,
+        90.0,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.82,
+        0.865
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_209"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_左上_03",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_03",
+      "pos": [
+        -2878,
+        787.8475639999999,
+        338.5
+      ],
+      "rot": [
+        0,
+        90.7,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.82,
+        0.9099999999999999
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_210"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_左上_04",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_04",
+      "pos": [
+        -2878,
+        791.6790399999999,
+        338.5
+      ],
+      "rot": [
+        0,
+        89.3,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.82,
+        0.955
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_212"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_左上_05",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "pos": [
+        -2878,
+        795.5180399999999,
+        338.5
+      ],
+      "rot": [
+        0,
+        90.0,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.82,
+        0.82
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_213"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_左上_06",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_02",
+      "pos": [
+        -2878,
+        798.9956719999999,
+        338.5
+      ],
+      "rot": [
+        0,
+        90.7,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.82,
+        0.865
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_214"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_左中_01",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "pos": [
+        -2878,
+        780.977592,
+        306.94
+      ],
+      "rot": [
+        0,
+        89.3,
+        0
+      ],
+      "scale": [
+        0.76,
+        0.82,
+        0.82
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_217"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_左中_02",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_02",
+      "pos": [
+        -2878,
+        784.6356480000001,
+        306.94
+      ],
+      "rot": [
+        0,
+        90.0,
+        0
+      ],
+      "scale": [
+        0.76,
+        0.82,
+        0.865
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_219"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_左中_03",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_03",
+      "pos": [
+        -2878,
+        788.2857620000001,
+        306.94
+      ],
+      "rot": [
+        0,
+        90.7,
+        0
+      ],
+      "scale": [
+        0.76,
+        0.82,
+        0.9099999999999999
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_221"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_左中_04",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_04",
+      "pos": [
+        -2878,
+        792.3173200000001,
+        306.94
+      ],
+      "rot": [
+        0,
+        89.3,
+        0
+      ],
+      "scale": [
+        0.76,
+        0.82,
+        0.955
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_223"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_左中_05",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "pos": [
+        -2878,
+        796.3568200000001,
+        306.94
+      ],
+      "rot": [
+        0,
+        90.0,
+        0
+      ],
+      "scale": [
+        0.76,
+        0.82,
+        0.82
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_225"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_左中_06",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_02",
+      "pos": [
+        -2878,
+        800.0148760000002,
+        306.94
+      ],
+      "rot": [
+        0,
+        90.7,
+        0
+      ],
+      "scale": [
+        0.76,
+        0.82,
+        0.865
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_226"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_左下_01",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "pos": [
+        -2878,
+        782.516476,
+        273.39
+      ],
+      "rot": [
+        0,
+        89.3,
+        0
+      ],
+      "scale": [
+        0.78,
+        0.82,
+        0.82
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_227"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_左下_02",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_02",
+      "pos": [
+        -2878,
+        786.2647440000001,
+        273.39
+      ],
+      "rot": [
+        0,
+        90.0,
+        0
+      ],
+      "scale": [
+        0.78,
+        0.82,
+        0.865
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_228"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_左下_03",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_03",
+      "pos": [
+        -2878,
+        790.004861,
+        273.39
+      ],
+      "rot": [
+        0,
+        90.7,
+        0
+      ],
+      "scale": [
+        0.78,
+        0.82,
+        0.9099999999999999
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_229"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_左下_04",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_04",
+      "pos": [
+        -2878,
+        794.13646,
+        273.39
+      ],
+      "rot": [
+        0,
+        89.3,
+        0
+      ],
+      "scale": [
+        0.78,
+        0.82,
+        0.955
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_230"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_左下_05",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "pos": [
+        -2878,
+        798.27621,
+        273.39
+      ],
+      "rot": [
+        0,
+        90.0,
+        0
+      ],
+      "scale": [
+        0.78,
+        0.82,
+        0.82
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_231"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_右中_01",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "pos": [
+        -2878,
+        926.36094,
+        306.94
+      ],
+      "rot": [
+        0,
+        89.3,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.82,
+        0.82
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_232"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_右中_02",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_02",
+      "pos": [
+        -2878,
+        929.7483599999999,
+        306.94
+      ],
+      "rot": [
+        0,
+        90.0,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.82,
+        0.865
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_233"
+    },
+    {
+      "name": "RoomFinish_柜内旧书_右中_03",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_03",
+      "pos": [
+        -2878,
+        933.1284649999999,
+        306.94
+      ],
+      "rot": [
+        0,
+        90.7,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.82,
+        0.9099999999999999
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_234"
+    },
+    {
+      "name": "RoomFinish_柜内横摞旧书_1",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "pos": [
+        -2865,
+        906,
+        308.4
+      ],
+      "rot": [
+        90,
+        90,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.8,
+        0.8
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_235"
+    },
+    {
+      "name": "RoomFinish_柜内横摞旧书_2",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_02",
+      "pos": [
+        -2865,
+        906,
+        311.54999999999995
+      ],
+      "rot": [
+        90,
+        92,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.8,
+        0.8
+      ],
+      "group": "场景/静态物件/柜内书籍",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_236"
+    },
+    {
+      "name": "RoomFinish_梳妆台旧绿铁灯",
+      "path": "/Game/Art/Generated/shinei/SM_AgedGreenDeskLamp",
+      "pos": [
+        -2996,
+        1398,
+        236.36000305175781
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "group": "场景/静态物件/生活补景",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_237"
+    },
+    {
+      "name": "RoomFinish_床头柜",
+      "path": "/Game/Art/Generated/shinei/SM_AgedWalnutBedsideCabinet",
+      "pos": [
+        -3153,
+        894,
+        160
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "group": "场景/静态物件/生活补景",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_238"
+    },
+    {
+      "name": "RoomFinish_床头布罩台灯",
+      "path": "/Game/Art/Generated/shinei/SM_AgedPleatedBedsideLamp",
+      "pos": [
+        -3161,
+        897,
+        212.04
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "group": "场景/静态物件/生活补景",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_239"
+    },
+    {
+      "name": "RoomFinish_床头旧眼镜",
+      "path": "/Game/Art/Generated/shinei/SM_AgedReadingGlasses",
+      "pos": [
+        -3142,
+        888,
+        211.94
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "group": "场景/静态物件/生活补景",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_240"
+    },
+    {
+      "name": "RoomFinish_床头小护肤罐",
+      "path": "/Game/Art/Generated/shinei/SM_VintageSkincareJar",
+      "pos": [
+        -3141,
+        905,
+        212.04
+      ],
+      "rot": [
+        0,
+        20,
+        0
+      ],
+      "scale": [
+        0.74,
+        0.74,
+        0.74
+      ],
+      "group": "场景/静态物件/生活补景",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_241"
+    },
+    {
+      "name": "RoomFinish_冰箱顶旧白蕾丝布",
+      "path": "/Game/Art/Generated/shinei/SM_AgedFridgeLaceCloth",
+      "pos": [
+        -2883,
+        978.5,
+        305.78
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "group": "场景/静态物件/生活补景",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_242"
+    },
+    {
+      "name": "RoomFinish_床头柜下层旧书",
+      "path": "/Game/AssetPacks/FlatInt_MegaPack/Mesh/M_Book_01",
+      "pos": [
+        -3153,
+        884,
+        171.7
+      ],
+      "rot": [
+        90,
+        90,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.75,
+        0.75
+      ],
+      "group": "场景/静态物件/生活补景",
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_243"
+    }
+  ],
+  "lifted_fridge_decor": [
+    "StaticMeshActor_182",
+    "StaticMeshActor_183",
+    "StaticMeshActor_185",
+    "StaticMeshActor_186",
+    "StaticMeshActor_187",
+    "StaticMeshActor_188",
+    "StaticMeshActor_189",
+    "StaticMeshActor_190",
+    "StaticMeshActor_191"
+  ],
+  "other_existing_transforms_unchanged": true
+}

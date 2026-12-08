@@ -1,0 +1,96 @@
+{
+  "map": "/Game/Maps/hzl",
+  "items": [
+    {
+      "name": "FridgeDecor_粉红小兔",
+      "mesh": "SM_AgedPinkLopRabbit_Plush",
+      "x": -2873,
+      "y": 997,
+      "yaw": 90,
+      "scale": 0.68,
+      "z": 305.64637878417966,
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_182"
+    },
+    {
+      "name": "FridgeDecor_旧相框",
+      "mesh": "SM_AgedKeepsakePhotoFrame",
+      "x": -2867,
+      "y": 961,
+      "yaw": -84,
+      "scale": 1,
+      "z": 305.64637878417966,
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_183"
+    },
+    {
+      "name": "FridgeDecor_旧香水瓶",
+      "mesh": "SM_AgedVanityBottle",
+      "x": -2869,
+      "y": 978,
+      "yaw": -90,
+      "scale": 1,
+      "z": 305.64637878417966,
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_185"
+    },
+    {
+      "name": "FridgeDecor_粉色首饰盒",
+      "mesh": "SM_AgedRoseTrinketBox",
+      "x": -2894,
+      "y": 997,
+      "yaw": -84,
+      "scale": 1,
+      "z": 305.64637878417966,
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_186"
+    },
+    {
+      "name": "FridgeDecor_旧雪花膏",
+      "mesh": "SM_VintageSkincareJar",
+      "x": -2893,
+      "y": 978,
+      "yaw": 15,
+      "scale": 1,
+      "z": 305.64637878417966,
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_187"
+    },
+    {
+      "name": "FridgeDecor_旧口红",
+      "mesh": "SM_VintageLipstick",
+      "x": -2896,
+      "y": 958,
+      "yaw": 20,
+      "scale": 1,
+      "z": 305.64637878417966,
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_188"
+    },
+    {
+      "name": "FridgeDecor_小粉盒",
+      "mesh": "SM_AgedRoseTrinketBox",
+      "x": -2884,
+      "y": 960,
+      "yaw": -103,
+      "scale": 0.5,
+      "z": 305.64637878417966,
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_189"
+    },
+    {
+      "name": "FridgeDecor_旧梳子",
+      "mesh": "SM_VintageComb",
+      "x": -2904,
+      "y": 981,
+      "yaw": 81,
+      "scale": 0.83,
+      "z": 305.64637878417966,
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_190"
+    },
+    {
+      "name": "FridgeDecor_小护肤罐",
+      "mesh": "SM_VintageSkincareJar",
+      "x": -2884,
+      "y": 986,
+      "yaw": -20,
+      "scale": 0.66,
+      "z": 305.64637878417966,
+      "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_191"
+    }
+  ],
+  "existing_actors_unchanged": true
+}

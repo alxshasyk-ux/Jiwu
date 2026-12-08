@@ -1,0 +1,13 @@
+{
+  "method": "Built-in image_gen",
+  "texture": "T_AgedFloralCotton_Source.png",
+  "prompt": "Create ONE square 2D albedo texture asset for a realistic 3D videogame: a flattened front-facing scan of an old small-floral cotton bed curtain from a modest 1990s Hong Kong apartment abandoned for decades. This is FABRIC, not paper, not wallpaper. Cover the entire canvas with thin coarse plain-weave cotton, old yellowed ivory / ash beige base, MANY TINY scattered faded dusty rose/mauve flowers and blue-grey / muted olive leaves. Each floral sprig is only about 1.5 to 2 percent of image width, about 40 to 55 sprigs across, delicate old-fashioned ditsy floral print, NOT large blooms. Extremely subdued washed-out ink, uneven sun bleaching, nicotine yellowing, ingrained grey dust, scattered brown foxing and small mildew spots, broad irregular damp tide stains concentrated along the bottom 15 percent and side edges, some worn thin threadbare areas. The center remains readable as fabric with subtle small flowers, not solid dirt. A subtle stitched lower hem with worn thread, two short tears and fraying along the bottom, tiny genuine alpha gaps only at the outermost lower edge; otherwise the textile is opaque and fills the image. Neutral flat diffuse light, orthographic scan, no perspective, no draped folds or hanging geometry baked in, no directional cast shadow. No rod, no room, no people, no text, no logos, no frame. This must look like neglected household cloth, visibly aged and dusty, never bright, clean, glossy or luxurious. Preserve true transparency outside the ragged lower edge.",
+  "asset_folder": "/Game/Art/Generated/shinei",
+  "mount": {
+    "world_x": -3268,
+    "world_y": 820,
+    "world_z": 400,
+    "width_cm": 182,
+    "height_cm": 169.5
+  }
+}

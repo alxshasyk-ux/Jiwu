@@ -1,6 +1,6 @@
 {
 	"FileVersion": 3,
-	"EngineAssociation": "5.9",
+	"EngineAssociation": "{2E2892A2-4CF7-1B74-7EFF-F1A61E59D1C0}",
 	"Category": "Games",
 	"Description": "Shared first-person Unreal Engine project for team integration",
 	"Plugins": [
