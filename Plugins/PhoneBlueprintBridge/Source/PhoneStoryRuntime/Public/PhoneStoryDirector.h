@@ -88,6 +88,7 @@ private:
  UPROPERTY() TObjectPtr<UUserWidget> Screen;
  UPROPERTY() TObjectPtr<UPhoneConversationPanel> Conversation;
  UPROPERTY() TObjectPtr<UPhoneStoryHint> Hint;
+ TSharedPtr<SWidget> MirrorInput;
  bool InitializePhone();
  void MakeDeskPhone();
  void ResetMessages();

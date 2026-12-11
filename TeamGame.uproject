@@ -5,6 +5,10 @@
 	"Description": "Shared first-person Unreal Engine project for team integration",
 	"Plugins": [
 		{
+			"Name": "Fab",
+			"Enabled": false
+		},
+		{
 			"Name": "EnhancedInput",
 			"Enabled": true
 		},
