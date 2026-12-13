@@ -9,13 +9,22 @@
 #include "GameFramework/Pawn.h"
 #include "Kismet/GameplayStatics.h"
 #include "UObject/UnrealType.h"
+#include "Sound/SoundWave.h"
+#include "UObject/ConstructorHelpers.h"
 namespace {
+constexpr float BedroomHalfOpenYaw = 25.f;
+constexpr float BedroomSlamSeconds = 0.11f;
+constexpr float BedroomApproachRadius = 250.f;
 bool ReadFlag(AActor* A,const TCHAR* N){auto P=A?FindFProperty<FBoolProperty>(A->GetClass(),N):nullptr;return P&&P->GetPropertyValue_InContainer(A);}
 void Flag(AActor* A,const TCHAR* N,bool V){if(A)if(auto P=FindFProperty<FBoolProperty>(A->GetClass(),N))P->SetPropertyValue_InContainer(A,V);}
 USceneComponent* FindScene(AActor* A,FName Name){if(!A)return nullptr;TArray<USceneComponent*> Cs;A->GetComponents(Cs);for(auto C:Cs)if(C->GetFName()==Name)return C;return nullptr;}
 void HideTree(AActor* A,bool Hide){if(!A)return;A->SetActorHiddenInGame(Hide);TArray<UChildActorComponent*> Cs;A->GetComponents(Cs);for(auto C:Cs)HideTree(C->GetChildActor(),Hide);}
 }
 AThreeLoopPresentation::AThreeLoopPresentation(){
+ static ConstructorHelpers::FObjectFinder<USoundWave> DoorImpact(TEXT("/Game/Gameplay/Doors/Audio/S_BedroomDoor_Slam.S_BedroomDoor_Slam"));
+ BedroomSlamSound = DoorImpact.Object;
+ static ConstructorHelpers::FObjectFinder<USoundWave> Knock(TEXT("/Game/Gameplay/Doors/Audio/S_BedroomDoor_Knock.S_BedroomDoor_Knock"));
+ BedroomKnockSound = Knock.Object;
  PrimaryActorTick.bCanEverTick=true;PrimaryActorTick.TickGroup=TG_PostPhysics;
  SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Root")));
  BedroomPassTrigger=CreateDefaultSubobject<UBoxComponent>(TEXT("BedroomPassTrigger"));
@@ -38,6 +47,8 @@ void AThreeLoopPresentation::BeginPlay(){
   Head->AttachToComponent(HeadPivot,FAttachmentTransformRules::KeepWorldTransform);
  }
  if(BedroomDoor){
+  BedroomLeaf = FindScene(BedroomDoor, TEXT("DoorMesh"));
+  if (BedroomLeaf) BedroomClosedRotation = BedroomLeaf->GetRelativeRotation();
   TArray<UTimelineComponent*> Ts;BedroomDoor->GetComponents(Ts);
   for(auto T:Ts)if(T->GetFName()==CrackTimelineName)CrackTimeline=T;
  }
@@ -52,14 +63,25 @@ void AThreeLoopPresentation::ApplyRound(int32 Loop){
  if(HeadPivot)HeadPivot->SetRelativeRotation(FRotator::ZeroRotator);
  for(auto A:FuneralActors)if(A){HideTree(A,Loop!=3);A->SetActorEnableCollision(Loop==3&&OriginalCollision.FindRef(A));}
  if(CrackTimeline)CrackTimeline->Stop();
- // Never unlock the bedroom: only its existing third-round crack animation runs.
+ SlamProgress = 0.f;
+ BedroomPassDirection = FVector::ZeroVector;
+ bBedroomKnockPlayed = false;
+ if (BedroomLeaf && Loop == 3)
+ {
+  FRotator HalfOpen = BedroomClosedRotation;
+  HalfOpen.Yaw += BedroomHalfOpenYaw;
+  BedroomLeaf->SetRelativeRotation(HalfOpen);
+ }
  if(Loop==3){Flag(BedroomDoor,TEXT("bLocked"),true);Flag(BedroomDoor,TEXT("bAutoCloseWhenUnseen"),false);}
 }
 void AThreeLoopPresentation::Tick(float Dt){
  Super::Tick(Dt);
  auto P=LoopManager?FindFProperty<FIntProperty>(LoopManager->GetClass(),TEXT("CurrentLoop")):nullptr;
  if(!P)return;const int32 Loop=P->GetPropertyValue_InContainer(LoopManager);
- if(Loop!=LastLoop){LastLoop=Loop;ApplyRound(Loop);}
+ if(Loop!=LastLoop){
+  if (LastLoop == 3 && BedroomLeaf) BedroomLeaf->SetRelativeRotation(BedroomClosedRotation);
+  LastLoop=Loop;ApplyRound(Loop);
+ }
  const bool PaperVisible=Loop==2||Loop==3;
  HideTree(PaperMan,!PaperVisible);if(PaperMan)PaperMan->SetActorEnableCollision(PaperVisible);
  if(Body){Body->SetVisibility(PaperVisible,false);Body->SetRelativeTransform(BodyRest);}
@@ -85,11 +107,31 @@ void AThreeLoopPresentation::Tick(float Dt){
  }
  if(Loop==3&&BedroomDoor){
   Flag(BedroomDoor,TEXT("bLocked"),true);Flag(BedroomDoor,TEXT("bAutoCloseWhenUnseen"),false);
-  if(!BedroomCrackTriggered)if(auto Pawn=UGameplayStatics::GetPlayerPawn(this,0)){
-   const FVector Local=BedroomPassTrigger->GetComponentTransform().InverseTransformPosition(Pawn->GetActorLocation());
-   const FVector E=BedroomPassTrigger->GetUnscaledBoxExtent();
-   if(FMath::Abs(Local.X)<=E.X&&FMath::Abs(Local.Y)<=E.Y&&FMath::Abs(Local.Z)<=E.Z&&CrackTimeline){
-    BedroomCrackTriggered=true;CrackTimeline->PlayFromStart();
+  if(!bBedroomKnockPlayed)if(auto Pawn=UGameplayStatics::GetPlayerPawn(this,0)){
+   const FVector DoorLocation = BedroomDoor->GetActorLocation();
+   const FVector Delta = Pawn->GetActorLocation() - DoorLocation;
+   const bool bOnDoorFloor = FMath::Abs(Pawn->GetActorLocation().Z - BedroomPassTrigger->GetComponentLocation().Z) <= 200.f;
+   if (!BedroomCrackTriggered && BedroomLeaf && bOnDoorFloor && Delta.SizeSquared2D() <= FMath::Square(BedroomApproachRadius)){
+    BedroomCrackTriggered=true;
+    BedroomPassDirection = Pawn->GetVelocity().GetSafeNormal2D();
+    if (BedroomPassDirection.IsNearlyZero() || FVector::DotProduct(Delta, BedroomPassDirection) > 0.f)
+     BedroomPassDirection = (-Delta).GetSafeNormal2D();
+    if (BedroomPassDirection.IsNearlyZero()) BedroomPassDirection = Pawn->GetActorForwardVector().GetSafeNormal2D();
+   }
+   if (SlamProgress >= 1.f && bOnDoorFloor && FVector::DotProduct(Delta, BedroomPassDirection) >= 300.f && BedroomKnockSound){
+    bBedroomKnockPlayed = true;
+    UGameplayStatics::PlaySoundAtLocation(this, BedroomKnockSound, BedroomLeaf->GetComponentLocation(), 1.5f);
+   }
+  }
+  if (BedroomCrackTriggered && BedroomLeaf && SlamProgress < 1.f)
+  {
+   SlamProgress = FMath::Min(1.f, SlamProgress + Dt / BedroomSlamSeconds);
+   FRotator Rotation = BedroomClosedRotation;
+   Rotation.Yaw += BedroomHalfOpenYaw * (1.f - FMath::Square(SlamProgress));
+   BedroomLeaf->SetRelativeRotation(Rotation);
+   if (SlamProgress == 1.f && BedroomSlamSound)
+   {
+    UGameplayStatics::PlaySoundAtLocation(this, BedroomSlamSound, BedroomLeaf->GetComponentLocation(), 3.5f);
    }
   }
  }
