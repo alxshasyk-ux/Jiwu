@@ -1,4 +1,6 @@
 #include "PhoneStoryDirector.h"
+#include "PhoneMirrorInput.h"
+#include "Engine/GameViewportClient.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
@@ -199,14 +201,15 @@ bool APhoneStoryDirector::InitializePhone() {
  if(!Phone)return false;
  Phone->AttachToComponent(Camera,FAttachmentTransformRules::SnapToTargetNotIncludingScale);Phone->SetActorRelativeLocation(HeldLocation);Phone->SetActorRelativeRotation(HeldRotation);
  if(Bench)if(auto P=FindFProperty<FObjectPropertyBase>(Bench->GetClass(),TEXT("TestPhone")))P->SetObjectPropertyValue_InContainer(Bench,Phone);
- TArray<UWidgetComponent*> Widgets;Phone->GetComponents(Widgets);
- for(auto W:Widgets) {W->InitWidget();if(W->GetUserWidgetObject()&&W->GetUserWidgetObject()->FindFunction(TEXT("ReceiveSMS"))){Screen=W->GetUserWidgetObject();break;}}
+ TArray<UWidgetComponent*> Widgets;Phone->GetComponents(Widgets);UWidgetComponent* ScreenComponent=nullptr;
+ for(auto W:Widgets) {W->InitWidget();if(W->GetUserWidgetObject()&&W->GetUserWidgetObject()->FindFunction(TEXT("ReceiveSMS"))){Screen=W->GetUserWidgetObject();ScreenComponent=W;break;}}
  if(!Screen)return false;
  if(FParse::Param(FCommandLine::Get(),TEXT("PhoneStorySelfTest"))){SetString(Screen,TEXT("SaveSlot"),TEXT("Codex_Phone_Runtime_Test"));StorySaveSlot=TEXT("Codex_Phone_Runtime_Story_Test");}
  if(Bool(Phone,TEXT("PhoneShown")))Call(Phone,TEXT("TogglePhone"));
  auto Reader=Cast<UScrollBox>(Widget(Screen,TEXT("ReaderScroll")));if(!Reader)return false;
  Conversation=CreateWidget<UPhoneConversationPanel>(PC,UPhoneConversationPanel::StaticClass());Conversation->PhoneScreen=Screen;Conversation->OwnerPhone=Phone;Reader->AddChild(Conversation);
  Hint=CreateWidget<UPhoneStoryHint>(PC,UPhoneStoryHint::StaticClass());Hint->AddToViewport(100);Hint->SetMessage(TEXT(""));
+ if(auto Viewport=GetWorld()->GetGameViewport()){MirrorInput=MakePhoneMirrorInput(Phone,ScreenComponent);Viewport->AddViewportWidgetContent(MirrorInput.ToSharedRef(),101);}
  Initialized=true;
  if(ContinuePhoneSession)ResumePhoneGame();else BeginNewPhoneGame();
  return true;
@@ -333,6 +336,7 @@ void APhoneStoryDirector::Tick(float Delta) {
  } else {ApproachedDoor=false;PendingDoorSMS=false;}
 }
 void APhoneStoryDirector::EndPlay(const EEndPlayReason::Type Reason) {
+ if(MirrorInput.IsValid()){if(auto Viewport=GetWorld()->GetGameViewport())Viewport->RemoveViewportWidgetContent(MirrorInput.ToSharedRef());MirrorInput.Reset();}
  if(Hint)Hint->RemoveFromParent();if(Conversation)Conversation->RemoveFromParent();if(DeskPhone)DeskPhone->Destroy();Super::EndPlay(Reason);
 }
 void APhoneStoryDirector::RunAcceptanceProbe(float Delta) {

@@ -1,6 +1,6 @@
 [
   {
-    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_246",
+    "actor": "/Game/Maps/hzl.hzl:PersistentLevel.StaticMeshActor_Jiwu_TVWallShelf",
     "label": "TVWallDecor_旧木隔板",
     "mesh": "/Game/Art/Generated/shinei/SM_AgedTVWallShelf",
     "location": [
