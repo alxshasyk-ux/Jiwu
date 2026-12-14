@@ -34,6 +34,13 @@ private:
  UPROPERTY() TObjectPtr<USceneComponent> HeadPivot;
  UPROPERTY() TObjectPtr<UTimelineComponent> CrackTimeline;
  FTransform BodyRest;
+ UPROPERTY() TObjectPtr<USceneComponent> BedroomLeaf;
+ UPROPERTY() TObjectPtr<class USoundWave> BedroomSlamSound;
+ UPROPERTY() TObjectPtr<class USoundWave> BedroomKnockSound;
+ FVector BedroomPassDirection = FVector::ZeroVector;
+ bool bBedroomKnockPlayed = false;
+ FRotator BedroomClosedRotation;
+ float SlamProgress = 0.f;
  TMap<TWeakObjectPtr<AActor>,bool> OriginalCollision;
  void ApplyRound(int32 Loop);
 };
