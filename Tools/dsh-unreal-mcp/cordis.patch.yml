@@ -1,0 +1,12 @@
+- insert:
+    - id: mcp-unreal
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: unreal
+        transport: streamable-http
+        url: http://127.0.0.1:8000/mcp
+        failOnStartupError: false
+        toolCallTimeoutMs: 180000
+        reconnect:
+          enabled: true
+          maxAttempts: 120
