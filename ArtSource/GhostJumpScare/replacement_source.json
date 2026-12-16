@@ -1,0 +1,13 @@
+{
+  "title": "Angry monster scream",
+  "source": "Mixkit",
+  "item_id": 1963,
+  "source_page": "https://mixkit.co/free-sound-effects/monster/",
+  "download_url": "https://assets.mixkit.co/active_storage/sfx/1963/1963.wav",
+  "license_page": "https://mixkit.co/license/",
+  "file": "Content\\Art\\Generated\\shinei\\S_GhostJumpScare_Monster_02.wav",
+  "duration_seconds": 2.2109750566893425,
+  "conversion": "24-bit to 16-bit PCM; original timing and pitch, attenuation only",
+  "gain": 0.9686624373069386,
+  "sha256": "25cc19501bab7e210685a74a6071ca2bc48145de1e8ed8d60117f024bdb2d3d7"
+}
