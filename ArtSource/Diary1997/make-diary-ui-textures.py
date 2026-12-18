@@ -49,6 +49,15 @@ ENTRIES = [
 ]
 
 
+SIMPLIFIED = [
+ ['搬来这里已经有一段时间了。','虽然大厦有点旧，房间也不算大，但总算有了一个属于自己的地方。','隔壁的婆婆今天送了我一碗糖水，说我一个人在外面住，要记得照顾好自己。','这里的街坊比想象中亲切，希望以后能一直住在这里。'],
+ ['今天下班的时候遇到婆婆，她的腿又不舒服了，就顺便帮她买了些菜。','隔壁的小朋友也跑来找我，拿着功课问了我半天。','本来想早点回房间休息，结果又在他们家吃了一顿饭。','虽然有点累，但今天还是很开心。'],
+ ['终于买到一直想要的收音机了！','以后晚上回来就可以一边听歌，一边做自己的事情。','今天还买了几张新的海报，等有空就把房间重新布置一下。','生活好像正在慢慢变好。'],
+ ['最近大厦的水管好像出了问题，晚上总能听见奇怪的滴水声。','街坊们说这栋楼以前就有不少怪事，房东还特意找了一位姓陈的风水先生过来。','陈先生说只是大厦的风水出了问题，不用太担心。','希望真的没什么事吧。'],
+ ['今天陈先生又来了。','他问了我的出生年月，还说我的房间有些特别。','他说明天会再过来一趟，让我早点回家等他。','总觉得他说话有些奇怪，不过可能是我想多了。','对了，答应了婆婆星期日陪她去买菜，千万不要忘记。']
+]
+
+
 def smooth_noise(h, w, cell, rng):
     gh = max(2, int(math.ceil(h / cell)) + 2)
     gw = max(2, int(math.ceil(w / cell)) + 2)
@@ -109,14 +118,14 @@ def ink_alpha(mask, rng, blur=0.55, absorb=0.14):
     return np.clip(m, 0.0, 1.0)
 
 
-def make_paper(seed, page_index):
+def make_paper(seed, page_index, simple=False):
     rng = np.random.default_rng(seed)
     yy, xx = np.mgrid[0:PAGE_H, 0:PAGE_W].astype(np.float32)
 
     base = np.empty((PAGE_H, PAGE_W, 3), np.float32)
-    base[..., 0] = 207
-    base[..., 1] = 192
-    base[..., 2] = 162
+    base[..., 0] = 216
+    base[..., 1] = 195
+    base[..., 2] = 154
     # mid-frequency paper mottling, fine grain, fibre
     lo = smooth_noise(PAGE_H, PAGE_W, 170, rng) - 0.5
     mid = smooth_noise(PAGE_H, PAGE_W, 54, rng) - 0.5
@@ -222,7 +231,7 @@ def make_paper(seed, page_index):
         ink = Image.new('L', (PAGE_W, PAGE_H), 0)
         trng = random.Random(seed * 7 + 5)
         # title
-        draw_chars(ink, TEXT_LEFT, 174, '日記', title_font, 0.98, trng, jitter=1.0, stroke=1)
+        draw_chars(ink, TEXT_LEFT, 174, '日记' if simple else '日記', title_font, 0.98, trng, jitter=1.0, stroke=1)
         # date
         draw_chars(ink, TEXT_LEFT, 262, DATES[page_index], date_font, 0.96, trng, jitter=1.2)
         # hand-drawn underline under the date
@@ -236,7 +245,7 @@ def make_paper(seed, page_index):
         # paragraph layout on the ruled rows
         row = 0
         max_row = 0
-        for para in ENTRIES[page_index]:
+        for para in (SIMPLIFIED if simple else ENTRIES)[page_index]:
             lines = wrap_text(para, body_font, TEXT_WIDTH)
             for line in lines:
                 draw_chars(ink, TEXT_LEFT, FIRST_RULE + row * ROW_PX - 2, line, body_font, 0.94, trng)
@@ -245,7 +254,7 @@ def make_paper(seed, page_index):
             row += 1
         assert max_row <= RULE_ROWS - 1, f'page {page_index + 1} overflows: row {max_row}'
         a = ink_alpha(ink, rng)
-        page_rgb = page_rgb * (1.0 - a[..., None]) + np.array((54, 42, 31), np.float32) * a[..., None]
+        page_rgb = page_rgb * (1.0 - a[..., None]) + np.array((28, 36, 48), np.float32) * a[..., None]
 
         # faint page number
         foot = Image.new('L', (PAGE_W, PAGE_H), 0)
@@ -516,6 +525,7 @@ def make_backdrop():
 def main():
     for i in range(5):
         p = make_paper(19970711 + i * 17, i)
+        make_paper(19970711 + i * 17, i, True).save(OUT / f'T_DiarySimple_{i + 1}.png')
         p.save(OUT / f'T_DiaryPage_{i + 1}.png')
     blank = make_paper(19970711 + 5 * 17, 5)
     blank.save(OUT / 'T_DiaryPage_Blank.png')
