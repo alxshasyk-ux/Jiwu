@@ -12,6 +12,7 @@ class PHONESTORYRUNTIME_API AThreeLoopPresentation : public AActor {
 public:
  AThreeLoopPresentation();
  virtual void BeginPlay() override;
+ virtual void EndPlay(const EEndPlayReason::Type Reason) override;
  virtual void Tick(float DeltaSeconds) override;
  UPROPERTY(EditAnywhere,Category="Rounds") TObjectPtr<AActor> LoopManager;
  UPROPERTY(EditAnywhere,Category="Rounds") TObjectPtr<AActor> PaperMan;
@@ -28,6 +29,12 @@ public:
  UPROPERTY(BlueprintReadOnly,Category="Head") float HeadYaw=0;
  UPROPERTY(BlueprintReadOnly,Category="Head") float HeadPitch=0;
 private:
+ TWeakObjectPtr<AActor> HallEncounter;
+ TWeakObjectPtr<AActor> HallEntranceLight;
+ TWeakObjectPtr<APlayerController> ScareController;
+ TWeakObjectPtr<USceneComponent> ScareFillLight;
+ void UpdateHallScare();
+ void ReleaseHallScare();
  int32 LastLoop=INDEX_NONE;
  UPROPERTY() TObjectPtr<UStaticMeshComponent> Head;
  UPROPERTY() TObjectPtr<USceneComponent> Body;
