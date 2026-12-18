@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Unreal Engine 5.9 MCP connection",
+    "description": "Connects to the Unreal Editor 5.9 Model Context Protocol server at http://127.0.0.1:8000/mcp and exposes its toolsets to the agent as mcp__unreal__ tools. Requires the Unreal Editor running with the Model Context Protocol plugin enabled. When the editor is not running, tool calls fail until the connection reconnects."
+  }
+}

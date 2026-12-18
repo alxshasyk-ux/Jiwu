@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Unreal Engine 5.9 MCP 连接",
+    "description": "连接到 Unreal Engine 5.9 编辑器的 Model Context Protocol 服务器（http://127.0.0.1:8000/mcp），将其工具集以 mcp__unreal__ 工具的形式提供给智能体。需要 Unreal 编辑器正在运行并启用 Model Context Protocol 插件；编辑器未运行时，工具调用会失败，直到连接重新建立。"
+  }
+}
