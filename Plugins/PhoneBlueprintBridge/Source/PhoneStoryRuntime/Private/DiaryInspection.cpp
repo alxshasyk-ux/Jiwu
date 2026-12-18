@@ -71,8 +71,12 @@ FButtonStyle MakeButtonStyle() {
 
 TSharedRef<SWidget> UDiaryReader::RebuildWidget() {
  SetIsFocusable(true);
+ // Keep the reader hit-testable across the whole screen so mouse-wheel page turns
+ // are routed to NativeOnMouseWheel even when the cursor is over the paper.
+ SetVisibility(ESlateVisibility::Visible);
  if(!WidgetTree)WidgetTree=NewObject<UWidgetTree>(this,TEXT("WidgetTree"));
  UCanvasPanel* Canvas=WidgetTree->ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(),TEXT("DiaryReaderRoot"));
+ Canvas->SetVisibility(ESlateVisibility::Visible);
  WidgetTree->RootWidget=Canvas;
 
  UImage* Shade=WidgetTree->ConstructWidget<UImage>(UImage::StaticClass(),TEXT("DiaryBackdrop"));
