@@ -16,8 +16,10 @@ class PHONESTORYRUNTIME_API UPhoneStoryHint : public UUserWidget {
 public:
  virtual TSharedRef<SWidget> RebuildWidget() override;
  void SetMessage(const FString& Message);
+ void ShowPhoneHint();
 private:
  UPROPERTY() TObjectPtr<UTextBlock> Label;
+ UPROPERTY() TObjectPtr<UTextBlock> PhoneLabel;
 };
 
 UCLASS()
