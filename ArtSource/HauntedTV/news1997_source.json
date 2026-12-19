@@ -1,0 +1,31 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=8wmIUQcmzz4",
+  "source_title": "李燦榮舊日經典：1997-6-23 六點半新聞 - 回歸前八日 (上)",
+  "source_channel": "LiChanWingChannel",
+  "broadcast_date": "1997-06-23",
+  "source_start_seconds": 31.5,
+  "duration_seconds": 30,
+  "frames": 750,
+  "fps": 25,
+  "resolution": [
+    640,
+    480
+  ],
+  "crop": [
+    492,
+    360,
+    74,
+    0
+  ],
+  "effects": [
+    "subtle scanlines",
+    "slightly faded colour",
+    "horizontal ghosting",
+    "mild vignette",
+    "fine grain",
+    "brief reception dropouts",
+    "mono filtered original audio with quiet noise"
+  ],
+  "output": "D:\\ccccck\\Jiwu\\Content\\Movies\\HauntedTV\\HKTV_1997_News_30s_CRT.mp4",
+  "rights": "Historical television footage; no distribution license acquired. Internal game atmosphere reference."
+}
