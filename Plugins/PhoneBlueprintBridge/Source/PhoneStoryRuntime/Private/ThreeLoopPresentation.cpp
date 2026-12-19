@@ -247,7 +247,7 @@ void AThreeLoopPresentation::UpdateWraith(AActor* Encounter)
 
  auto* Ghost = OriginalWraith.IsValid() ? OriginalWraith->GetOwner() : nullptr;
  const double Now = GetWorld()->GetTimeSeconds();
- if (!Ghost || Ghost->IsHidden() || (ImpactTime >= 0 && Now - ImpactTime >= 0.32))
+ if (!Ghost || Ghost->IsHidden() || (ImpactTime >= 0 && Now - ImpactTime >= 0.06))
  {
   WraithFlash->SetVisibility(false);
   Wraith->SetVisibility(false);
@@ -264,13 +264,12 @@ void AThreeLoopPresentation::UpdateWraith(AActor* Encounter)
   Wraith->SetMaterial(0, WraithMesh->GetMaterial(0));
  const FQuat Facing = FRotator(0, (Eye - WraithStart).Rotation().Yaw - 90, 0).Quaternion();
  // Ghost01 faces local +Y. Lift the bowed head around the center of the face.
- const double Snap = bImpact ? FMath::SmoothStep(0.12, 0.18, Now - ImpactTime) : 0.0;
- const FQuat CloseRotation = View * FRotator(0, 0, -4 + 15 * Snap).Quaternion() * FRotator(0, 90, -19).Quaternion();
+ const FQuat CloseRotation = View * FRotator(0, 0, -4).Quaternion() * FRotator(0, 90, -19).Quaternion();
  const FVector Face(0.8, 10, 96);
  if (WraithPose)
   WraithPose->SetScalarParameterValue(TEXT("ArmSeconds"), FMath::Clamp(Now - ScareLookStartedAt - 2.0, 0.0, 1.6));
  const FVector StartFace = WraithStart + Facing.RotateVector(Face * 1.6);
- const FVector Target = Eye + View.GetForwardVector() * (29.0 - 5.0 * Snap);
+ const FVector Target = Eye + View.GetForwardVector() * 24.0;
  const FQuat Rotation = FQuat::Slerp(Facing, CloseRotation, Lunge);
  const double Scale = 1.6 + 0.65 * Lunge;
  const FVector Center = FMath::Lerp(StartFace, Target, Alpha);
