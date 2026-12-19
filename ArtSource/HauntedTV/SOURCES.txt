@@ -1,0 +1,25 @@
+香港旧电视灵异氛围样片
+
+实际使用素材：九广铁路「火车游戏」广告（1991年，约41秒）。
+视频来源：https://www.youtube.com/watch?v=PRb1McLoWBY
+上传频道：hk90adloversinc1990a
+原片：source/KCRC_1991.mp4
+这里的“闹鬼”是围绕广告形成的都市传说，不代表已证实的真实事件。
+
+输出位于 Content/Movies/HauntedTV：
+HKTV_1991_AgedCRT.mp4：低饱和偏冷色、扫描线、微弱抖动、重影、暗角、磁头底部噪声、窄频原声音轨及底噪。
+HKTV_1991_HauntedCRT.mp4：在以上基础上增加稀疏的信号丢失雪花、局部横向撕裂和更明显的底噪。
+TV_Static_4s.mp4：4秒独立雪花视频，可用作换台、失去信号或循环背景。
+规格：640×480，4:3，25fps，H.264/yuv420p视频，AAC单声音轨。
+文件已放在Unreal项目的Movies目录；尚未绑定场景电视或验证引擎内播放。
+
+加工脚本：build_tv.py。使用本目录_tools中的numpy、Pillow和imageio-ffmpeg。
+这些电视素材未获得商业发行授权；当前版本用于内部氛围试片。正式随游戏发行前应取得素材授权或替换为自制素材。
+
+其他节目参考：
+《怪谈》官方频道（查找早期棚内讲鬼、观众来电形式；频道重温内容不全是90年代）：
+https://www.youtube.com/channel/UCTrJR9KUYyKIEZ2xEpYcrRg
+《迷离档案》1997年，TVB官方第1集：
+https://www.youtube.com/watch?v=hDf9RCoY_mw
+《灵通天地线》1993年节目间场广告录像（不是完整灵异正片）：
+https://www.bilibili.com/video/BV1XK4y1g7Ns/
