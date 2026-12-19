@@ -1,0 +1,178 @@
+#include "InteractionMarkers.h"
+#include "Blueprint/GameViewportSubsystem.h"
+#include "Blueprint/WidgetLayoutLibrary.h"
+#include "Components/CanvasPanel.h"
+#include "Components/CanvasPanelSlot.h"
+#include "Components/Image.h"
+#include "Components/MeshComponent.h"
+#include "Engine/OverlapResult.h"
+#include "Engine/Texture2D.h"
+#include "Engine/World.h"
+#include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
+#include "Kismet/GameplayStatics.h"
+#include "UObject/ConstructorHelpers.h"
+
+namespace
+{
+ constexpr double MarkerRange = 150.0; // Unreal centimetres
+ constexpr float MarkerSize = 40.f;
+
+ bool IsInteractionTarget(AActor* Actor)
+ {
+  if (!IsValid(Actor) || Actor->IsHidden() || !Actor->GetActorEnableCollision()) return false;
+  if (Actor->ActorHasTag(TEXT("JiwuDeskPickup"))) return true;
+  if (auto* DiaryBox = Actor->FindComponentByTag<UPrimitiveComponent>(TEXT("JiwuDiaryPickup")))
+   return DiaryBox->IsQueryCollisionEnabled();
+  if (Actor->ActorHasTag(TEXT("ShowInteractPrompt"))) return true;
+  for (auto* Class = Actor->GetClass(); Class; Class = Class->GetSuperClass())
+  {
+   for (const FImplementedInterface& Interface : Class->Interfaces)
+   {
+    if (!Interface.Class) continue;
+    const FName Name = Interface.Class->GetFName();
+    if (Name == TEXT("BPI_Interface_C") || Name == TEXT("BPI_Inspection_C") ||
+        Name == TEXT("BPI_DoorInteraction_C") || Name == TEXT("BI_Interaction_C")) return true;
+   }
+  }
+  return false;
+ }
+
+ // Choose by local geometry, so turning a mesh cannot change its priority.
+ // The door frame and the leaf can belong to the same actor.
+ bool MarkerGeometry(AActor* Actor, FBox& Bounds, FVector& Target)
+ {
+  UMeshComponent* Anchor = nullptr;
+  FVector LocalCenter = FVector::ZeroVector;
+  double Largest = -1.;
+  // Door_C calls its stationary frame StaticMesh and its moving leaf Interaction.
+  const bool FramedDoor = Actor->GetClass()->GetFName() == TEXT("Door_C");
+  TInlineComponentArray<UMeshComponent*> Meshes(Actor);
+  for (auto* Mesh : Meshes)
+  {
+   if (!Mesh->IsRegistered() || !Mesh->IsVisible() || Mesh->bHiddenInGame) continue;
+   if (FramedDoor && Mesh->GetFName() != TEXT("Interaction")) continue;
+   Bounds += Mesh->Bounds.GetBox();
+   const auto Local = Mesh->CalcBounds(FTransform::Identity);
+   const double Size = (Local.BoxExtent * Mesh->GetComponentScale()).SizeSquared();
+   if (Size <= UE_SMALL_NUMBER) continue;
+   const bool IsLeaf = Mesh->GetFName() == TEXT("DoorMesh") || FramedDoor;
+   if (IsLeaf || Size > Largest)
+   {
+    Anchor = Mesh;
+    LocalCenter = Local.Origin;
+    Largest = IsLeaf ? UE_DOUBLE_BIG_NUMBER : Size;
+   }
+  }
+  if (FramedDoor && !Anchor) return false;
+  if (!Bounds.IsValid) Bounds = Actor->GetComponentsBoundingBox(false);
+  if (!Bounds.IsValid) return false;
+  Target = Anchor ? Anchor->GetComponentTransform().TransformPosition(LocalCenter) : Bounds.GetCenter();
+  return true;
+ }
+}
+
+UInteractionMarkers::UInteractionMarkers()
+{
+ static ConstructorHelpers::FObjectFinder<UTexture2D> Hand(TEXT("/Game/Gameplay/Interaction/T_InteractionHand.T_InteractionHand"));
+ Icon = Hand.Object;
+}
+
+bool UInteractionMarkers::DoesSupportWorldType(EWorldType::Type Type) const
+{
+ return Type == EWorldType::Game || Type == EWorldType::PIE;
+}
+
+TStatId UInteractionMarkers::GetStatId() const
+{
+ RETURN_QUICK_DECLARE_CYCLE_STAT(UInteractionMarkers, STATGROUP_Tickables);
+}
+
+void UInteractionMarkers::Scan(APawn* Pawn)
+{
+ Nearby.Reset();
+ TArray<FOverlapResult> Hits;
+ FCollisionQueryParams Params(SCENE_QUERY_STAT(InteractionMarkers), false, Pawn);
+ // Small broad-phase margin for motion between scans. The exact range is checked every frame.
+ GetWorld()->OverlapMultiByObjectType(Hits, Pawn->GetActorLocation(), FQuat::Identity,
+  FCollisionObjectQueryParams::AllObjects, FCollisionShape::MakeSphere(MarkerRange + 50.f), Params);
+ for (const FOverlapResult& Hit : Hits)
+ {
+  AActor* Actor = Hit.GetActor();
+  if (IsInteractionTarget(Actor)) Nearby.AddUnique(Actor);
+ }
+}
+
+void UInteractionMarkers::Tick(float DeltaTime)
+{
+ auto* World = GetWorld();
+ auto* PC = World->GetFirstPlayerController();
+ APawn* Pawn = PC ? PC->GetPawn() : nullptr;
+ if (!Icon || !Pawn || !PC->IsLocalController() || PC->IsLookInputIgnored() ||
+     PC->bShowMouseCursor || UGameplayStatics::IsGamePaused(World))
+ {
+  if (Layer) Layer->SetVisibility(ESlateVisibility::Collapsed);
+  UntilScan = 0.f;
+  return;
+ }
+ auto* Viewport = UGameViewportSubsystem::Get();
+ if (!Viewport || !World->GetGameViewport()) return;
+ if (!Layer) Layer = NewObject<UCanvasPanel>(PC);
+ if (!Viewport->IsWidgetAdded(Layer))
+ {
+  FGameViewportWidgetSlot Slot;
+  Slot.ZOrder = -10;
+  if (!Viewport->AddWidget(Layer, Slot)) return;
+ }
+ Layer->SetVisibility(ESlateVisibility::HitTestInvisible);
+ UntilScan -= DeltaTime;
+ if (UntilScan <= 0.f)
+ {
+  Scan(Pawn);
+  UntilScan = .08f;
+ }
+
+ FVector Eye;
+ FRotator Rotation;
+ PC->GetPlayerViewPoint(Eye, Rotation);
+ FCollisionQueryParams Params(SCENE_QUERY_STAT(InteractionMarkerSight), false, Pawn);
+ int32 Used = 0;
+ for (const auto& Entry : Nearby)
+ {
+  AActor* Actor = Entry.Get();
+  if (!IsInteractionTarget(Actor)) continue;
+  FBox Bounds(ForceInit);
+  FVector Target;
+  if (!MarkerGeometry(Actor, Bounds, Target) ||
+      Bounds.ComputeSquaredDistanceToPoint(Pawn->GetActorLocation()) > FMath::Square(MarkerRange)) continue;
+  FVector2D Screen;
+  if (!UWidgetLayoutLibrary::ProjectWorldLocationToWidgetPosition(PC, Target, Screen, false)) continue;
+  FHitResult Hit;
+  if (World->LineTraceSingleByChannel(Hit, Eye, Target, ECC_Visibility, Params) && Hit.GetActor() != Actor) continue;
+
+  UImage* Image = nullptr;
+  if (Used == Layer->GetChildrenCount())
+  {
+   Image = NewObject<UImage>(Layer);
+   Image->SetBrushFromTexture(Icon);
+   auto* Slot = Layer->AddChildToCanvas(Image);
+   Slot->SetAlignment(FVector2D(.5,.5));
+   Slot->SetSize(FVector2D(MarkerSize,MarkerSize));
+  }
+  else Image = CastChecked<UImage>(Layer->GetChildAt(Used));
+  Image->SetVisibility(ESlateVisibility::HitTestInvisible);
+  CastChecked<UCanvasPanelSlot>(Image->Slot)->SetPosition(Screen);
+  ++Used;
+ }
+ for (int32 Index = Used; Index < Layer->GetChildrenCount(); ++Index)
+  Layer->GetChildAt(Index)->SetVisibility(ESlateVisibility::Collapsed);
+}
+
+void UInteractionMarkers::Deinitialize()
+{
+ if (Layer)
+  if (auto* Viewport = UGameViewportSubsystem::Get()) Viewport->RemoveWidget(Layer);
+ Layer = nullptr;
+ Nearby.Reset();
+ Super::Deinitialize();
+}
