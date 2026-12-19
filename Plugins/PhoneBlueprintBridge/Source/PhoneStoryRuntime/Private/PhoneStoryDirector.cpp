@@ -1,6 +1,7 @@
 #include "PhoneStoryDirector.h"
 #include "PhoneMirrorInput.h"
 #include "Engine/GameViewportClient.h"
+#include "Engine/Font.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
@@ -79,10 +80,35 @@ TSharedRef<SWidget> UPhoneStoryHint::RebuildWidget() {
  auto CanvasSlot=Canvas->AddChildToCanvas(Border);CanvasSlot->SetAnchors(FAnchors(.5f,.82f));CanvasSlot->SetAlignment(FVector2D(.5f,.5f));CanvasSlot->SetAutoSize(true);
  Label=WidgetTree->ConstructWidget<UTextBlock>();Label->SetColorAndOpacity(FSlateColor(FLinearColor::White));Label->SetJustification(ETextJustify::Center);
  FSlateFontInfo Font=Label->GetFont();Font.Size=22;Label->SetFont(Font);Border->SetContent(Label);
+ PhoneLabel=WidgetTree->ConstructWidget<UTextBlock>();
+ PhoneLabel->SetText(FText::FromString(TEXT("[ F ]  查看手机")));
+ PhoneLabel->SetColorAndOpacity(FSlateColor(FLinearColor(.86f,.82f,.73f,1.f)));
+ FSlateFontInfo HintFont=PhoneLabel->GetFont();
+ if(auto Face=LoadObject<UFont>(nullptr,TEXT("/Game/Gameplay/UI/Inspect/SimplifiedChinese/SourceHanSansSC-ExtraLight_Font.SourceHanSansSC-ExtraLight_Font"))) {
+  HintFont.FontObject=Face;
+  HintFont.TypefaceFontName=TEXT("Default");
+ }
+ HintFont.Size=30;
+ PhoneLabel->SetFont(HintFont);
+ auto PhoneSlot=Canvas->AddChildToCanvas(PhoneLabel);
+ PhoneSlot->SetAnchors(FAnchors(1.f,1.f));
+ PhoneSlot->SetAlignment(FVector2D(1.f,1.f));
+ PhoneSlot->SetAutoSize(true);
+ PhoneSlot->SetPosition(FVector2D(-72.f,-48.f));
+ PhoneLabel->SetVisibility(ESlateVisibility::Collapsed);
  SetVisibility(ESlateVisibility::HitTestInvisible);
  return Super::RebuildWidget();
 }
-void UPhoneStoryHint::SetMessage(const FString& Message) {if(Label)Label->SetText(FText::FromString(Message));SetVisibility(Message.IsEmpty()?ESlateVisibility::Collapsed:ESlateVisibility::HitTestInvisible);}
+void UPhoneStoryHint::SetMessage(const FString& Message) {
+ if(PhoneLabel)PhoneLabel->SetVisibility(ESlateVisibility::Collapsed);
+ if(Label)Label->SetText(FText::FromString(Message));
+ SetVisibility(Message.IsEmpty()?ESlateVisibility::Collapsed:ESlateVisibility::HitTestInvisible);
+}
+void UPhoneStoryHint::ShowPhoneHint() {
+ if(Label)Label->SetText(FText::GetEmpty());
+ if(PhoneLabel)PhoneLabel->SetVisibility(ESlateVisibility::HitTestInvisible);
+ SetVisibility(ESlateVisibility::HitTestInvisible);
+}
 
 TSharedRef<SWidget> UPhoneConversationPanel::RebuildWidget() {
  if(!WidgetTree)WidgetTree=NewObject<UWidgetTree>(this,TEXT("WidgetTree"));
@@ -258,7 +284,7 @@ bool APhoneStoryDirector::LookingAtDeskPhone() const {
 void APhoneStoryDirector::SendStoryMessage(const FString& ID,const FString& Message) {
  if(!PickedUp||HasID(Screen,ID))return;
  Call(Phone,TEXT("ReceiveSMS"),{{TEXT("Sender"),TEXT("陈先生")},{TEXT("Message"),Message},{TEXT("StoryID"),ID}});
- if(HasID(Screen,ID)){HintPending=true;SetHint(TEXT("收到新消息，按 F 键查看"));}
+ if(HasID(Screen,ID)){HintPending=true;if(Hint)Hint->ShowPhoneHint();}
 }
 void APhoneStoryDirector::PickUpPhone() {
  if(!Initialized||PickedUp)return;PickedUp=true;if(DeskPhone){DeskPhone->Destroy();DeskPhone=nullptr;PickupBox=nullptr;}SavePickup();
@@ -315,7 +341,7 @@ void APhoneStoryDirector::Tick(float Delta) {
  }
  PreviousSentMessageCount=Sent.Num();
  if(PC->WasInputKeyJustPressed(EKeys::F))OpenPhone();
- const int32 Count=Strings(Screen,TEXT("InboxIDs")).Num();if(Count>PreviousMessageCount){HintPending=true;SetHint(TEXT("收到新消息，按 F 键查看"));}PreviousMessageCount=Count;
+ const int32 Count=Strings(Screen,TEXT("InboxIDs")).Num();if(Count>PreviousMessageCount){HintPending=true;if(Hint)Hint->ShowPhoneHint();}PreviousMessageCount=Count;
  if(Bool(Phone,TEXT("PhoneShown"))&&OpeningFromHint){HintPending=false;SetHint(TEXT(""));OpeningFromHint=false;}
  // The existing reader BodyText is shared by other pages. Restore it outside conversations.
  if(Integer(Screen,TEXT("Page"))!=3) {if(auto Body=Widget(Screen,TEXT("BodyText")))Body->SetVisibility(Integer(Screen,TEXT("Page"))==2?ESlateVisibility::Collapsed:ESlateVisibility::Visible);Conversation->SetVisibility(ESlateVisibility::Collapsed);}

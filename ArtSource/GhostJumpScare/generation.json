@@ -1,0 +1,14 @@
+{
+  "file": "S_GhostJumpScare_01.wav",
+  "method": "Original procedural synthesis; no external recordings or samples",
+  "description": "Immediate impact, synthetic ghost shriek, short dark reverberation",
+  "sample_rate_hz": 48000,
+  "channels": 1,
+  "pcm_bits": 16,
+  "duration_seconds": 2.8,
+  "peak_dbfs": -1.5002633770788845,
+  "rms_dbfs": -19.781542973589453,
+  "clipped_samples": 0,
+  "sha256": "e4ac3206e674f78eea01fbb50a2e8f566db9d3ce49236e7d7c5521c202228664",
+  "project_copy": "D:\\ccccck\\Jiwu\\Content\\Art\\Generated\\shinei\\S_GhostJumpScare_01.wav"
+}

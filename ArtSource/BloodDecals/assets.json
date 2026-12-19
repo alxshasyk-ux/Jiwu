@@ -1,0 +1,252 @@
+{
+  "status": "success",
+  "shader_compile_errors": [],
+  "master": "/Game/Art/Generated/BloodDecals/M_BloodDecal_Master.M_BloodDecal_Master",
+  "domain": "<MaterialDomain.MD_DEFERRED_DECAL: 1>",
+  "textures": [
+    "/Game/Art/Generated/BloodDecals/Textures/T_Blood_SmearAtlas.T_Blood_SmearAtlas",
+    "/Game/Art/Generated/BloodDecals/Textures/T_Blood_SprayAtlas.T_Blood_SprayAtlas"
+  ],
+  "instances": [
+    {
+      "asset": "/Game/Art/Generated/BloodDecals/Instances/Smear/MI_Blood_Smear_01_PalmDrag_Fresh.MI_Blood_Smear_01_PalmDrag_Fresh",
+      "kind": "Smear",
+      "shape": "PalmDrag",
+      "state": "Fresh",
+      "uv_offset": [
+        0.0,
+        0.0
+      ],
+      "parameters": {
+        "Opacity": 0.93,
+        "Roughness": 0.23,
+        "Specular": 0.42
+      }
+    },
+    {
+      "asset": "/Game/Art/Generated/BloodDecals/Instances/Smear/MI_Blood_Smear_01_PalmDrag_Dried.MI_Blood_Smear_01_PalmDrag_Dried",
+      "kind": "Smear",
+      "shape": "PalmDrag",
+      "state": "Dried",
+      "uv_offset": [
+        0.0,
+        0.0
+      ],
+      "parameters": {
+        "Opacity": 0.78,
+        "Roughness": 0.88,
+        "Specular": 0.16
+      }
+    },
+    {
+      "asset": "/Game/Art/Generated/BloodDecals/Instances/Smear/MI_Blood_Smear_02_ThinDrag_Fresh.MI_Blood_Smear_02_ThinDrag_Fresh",
+      "kind": "Smear",
+      "shape": "ThinDrag",
+      "state": "Fresh",
+      "uv_offset": [
+        0.5,
+        0.0
+      ],
+      "parameters": {
+        "Opacity": 0.93,
+        "Roughness": 0.23,
+        "Specular": 0.42
+      }
+    },
+    {
+      "asset": "/Game/Art/Generated/BloodDecals/Instances/Smear/MI_Blood_Smear_02_ThinDrag_Dried.MI_Blood_Smear_02_ThinDrag_Dried",
+      "kind": "Smear",
+      "shape": "ThinDrag",
+      "state": "Dried",
+      "uv_offset": [
+        0.5,
+        0.0
+      ],
+      "parameters": {
+        "Opacity": 0.78,
+        "Roughness": 0.88,
+        "Specular": 0.16
+      }
+    },
+    {
+      "asset": "/Game/Art/Generated/BloodDecals/Instances/Smear/MI_Blood_Smear_03_DiagonalWipe_Fresh.MI_Blood_Smear_03_DiagonalWipe_Fresh",
+      "kind": "Smear",
+      "shape": "DiagonalWipe",
+      "state": "Fresh",
+      "uv_offset": [
+        0.0,
+        0.5
+      ],
+      "parameters": {
+        "Opacity": 0.93,
+        "Roughness": 0.23,
+        "Specular": 0.42
+      }
+    },
+    {
+      "asset": "/Game/Art/Generated/BloodDecals/Instances/Smear/MI_Blood_Smear_03_DiagonalWipe_Dried.MI_Blood_Smear_03_DiagonalWipe_Dried",
+      "kind": "Smear",
+      "shape": "DiagonalWipe",
+      "state": "Dried",
+      "uv_offset": [
+        0.0,
+        0.5
+      ],
+      "parameters": {
+        "Opacity": 0.78,
+        "Roughness": 0.88,
+        "Specular": 0.16
+      }
+    },
+    {
+      "asset": "/Game/Art/Generated/BloodDecals/Instances/Smear/MI_Blood_Smear_04_DownwardWipe_Fresh.MI_Blood_Smear_04_DownwardWipe_Fresh",
+      "kind": "Smear",
+      "shape": "DownwardWipe",
+      "state": "Fresh",
+      "uv_offset": [
+        0.5,
+        0.5
+      ],
+      "parameters": {
+        "Opacity": 0.93,
+        "Roughness": 0.23,
+        "Specular": 0.42
+      }
+    },
+    {
+      "asset": "/Game/Art/Generated/BloodDecals/Instances/Smear/MI_Blood_Smear_04_DownwardWipe_Dried.MI_Blood_Smear_04_DownwardWipe_Dried",
+      "kind": "Smear",
+      "shape": "DownwardWipe",
+      "state": "Dried",
+      "uv_offset": [
+        0.5,
+        0.5
+      ],
+      "parameters": {
+        "Opacity": 0.78,
+        "Roughness": 0.88,
+        "Specular": 0.16
+      }
+    },
+    {
+      "asset": "/Game/Art/Generated/BloodDecals/Instances/Spray/MI_Blood_Spray_01_FanSpray_Fresh.MI_Blood_Spray_01_FanSpray_Fresh",
+      "kind": "Spray",
+      "shape": "FanSpray",
+      "state": "Fresh",
+      "uv_offset": [
+        0.0,
+        0.0
+      ],
+      "parameters": {
+        "Opacity": 0.93,
+        "Roughness": 0.23,
+        "Specular": 0.42
+      }
+    },
+    {
+      "asset": "/Game/Art/Generated/BloodDecals/Instances/Spray/MI_Blood_Spray_01_FanSpray_Dried.MI_Blood_Spray_01_FanSpray_Dried",
+      "kind": "Spray",
+      "shape": "FanSpray",
+      "state": "Dried",
+      "uv_offset": [
+        0.0,
+        0.0
+      ],
+      "parameters": {
+        "Opacity": 0.78,
+        "Roughness": 0.88,
+        "Specular": 0.16
+      }
+    },
+    {
+      "asset": "/Game/Art/Generated/BloodDecals/Instances/Spray/MI_Blood_Spray_02_RadialImpact_Fresh.MI_Blood_Spray_02_RadialImpact_Fresh",
+      "kind": "Spray",
+      "shape": "RadialImpact",
+      "state": "Fresh",
+      "uv_offset": [
+        0.5,
+        0.0
+      ],
+      "parameters": {
+        "Opacity": 0.93,
+        "Roughness": 0.23,
+        "Specular": 0.42
+      }
+    },
+    {
+      "asset": "/Game/Art/Generated/BloodDecals/Instances/Spray/MI_Blood_Spray_02_RadialImpact_Dried.MI_Blood_Spray_02_RadialImpact_Dried",
+      "kind": "Spray",
+      "shape": "RadialImpact",
+      "state": "Dried",
+      "uv_offset": [
+        0.5,
+        0.0
+      ],
+      "parameters": {
+        "Opacity": 0.78,
+        "Roughness": 0.88,
+        "Specular": 0.16
+      }
+    },
+    {
+      "asset": "/Game/Art/Generated/BloodDecals/Instances/Spray/MI_Blood_Spray_03_SideSpray_Fresh.MI_Blood_Spray_03_SideSpray_Fresh",
+      "kind": "Spray",
+      "shape": "SideSpray",
+      "state": "Fresh",
+      "uv_offset": [
+        0.0,
+        0.5
+      ],
+      "parameters": {
+        "Opacity": 0.93,
+        "Roughness": 0.23,
+        "Specular": 0.42
+      }
+    },
+    {
+      "asset": "/Game/Art/Generated/BloodDecals/Instances/Spray/MI_Blood_Spray_03_SideSpray_Dried.MI_Blood_Spray_03_SideSpray_Dried",
+      "kind": "Spray",
+      "shape": "SideSpray",
+      "state": "Dried",
+      "uv_offset": [
+        0.0,
+        0.5
+      ],
+      "parameters": {
+        "Opacity": 0.78,
+        "Roughness": 0.88,
+        "Specular": 0.16
+      }
+    },
+    {
+      "asset": "/Game/Art/Generated/BloodDecals/Instances/Spray/MI_Blood_Spray_04_DripSpray_Fresh.MI_Blood_Spray_04_DripSpray_Fresh",
+      "kind": "Spray",
+      "shape": "DripSpray",
+      "state": "Fresh",
+      "uv_offset": [
+        0.5,
+        0.5
+      ],
+      "parameters": {
+        "Opacity": 0.93,
+        "Roughness": 0.23,
+        "Specular": 0.42
+      }
+    },
+    {
+      "asset": "/Game/Art/Generated/BloodDecals/Instances/Spray/MI_Blood_Spray_04_DripSpray_Dried.MI_Blood_Spray_04_DripSpray_Dried",
+      "kind": "Spray",
+      "shape": "DripSpray",
+      "state": "Dried",
+      "uv_offset": [
+        0.5,
+        0.5
+      ],
+      "parameters": {
+        "Opacity": 0.78,
+        "Roughness": 0.88,
+        "Specular": 0.16
+      }
+    }
+  ]
+}
