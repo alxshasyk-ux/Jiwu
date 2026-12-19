@@ -236,6 +236,7 @@ void AThreeLoopPresentation::UpdateWraith(AActor* Encounter)
   Wraith->SetCastShadow(false);
   Wraith->SetVisibility(false);
   Wraith->RegisterComponent();
+  Wraith->PrestreamTextures(15.f, true);
   WraithFlash = NewObject<UPointLightComponent>(this);
   WraithFlash->SetCastShadows(false);
   WraithFlash->SetLightColor(FLinearColor(1.f, 0.44f, 0.16f));
@@ -259,6 +260,8 @@ void AThreeLoopPresentation::UpdateWraith(AActor* Encounter)
  const double Travel = FMath::Max(1.0, FVector::Dist(WraithStart, Eye));
  const double Alpha = bImpact ? 1.0 : FMath::Clamp(FVector::Dist(WraithStart, Ghost->GetActorLocation()) / Travel, 0.0, 0.98);
  const double Lunge = FMath::Square(Alpha);
+ if (Alpha > 0.02 && Wraith->GetMaterial(0) != WraithMesh->GetMaterial(0))
+  Wraith->SetMaterial(0, WraithMesh->GetMaterial(0));
  const FQuat Facing = FRotator(0, (Eye - WraithStart).Rotation().Yaw - 90, 0).Quaternion();
  // Ghost01 faces local +Y. Lift the bowed head around the center of the face.
  const double Snap = bImpact ? FMath::SmoothStep(0.12, 0.18, Now - ImpactTime) : 0.0;
