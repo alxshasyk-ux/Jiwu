@@ -1,7 +1,10 @@
 #include "PhoneStoryDirector.h"
+#include "PromptLayoutSubsystem.h"
+#include "Engine/GameInstance.h"
+#include "TimerManager.h"
 #include "PhoneMirrorInput.h"
 #include "Engine/GameViewportClient.h"
-#include "Engine/Font.h"
+#include "JiwuKeyUI.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
@@ -78,36 +81,70 @@ TSharedRef<SWidget> UPhoneStoryHint::RebuildWidget() {
  auto Canvas=WidgetTree->ConstructWidget<UCanvasPanel>();WidgetTree->RootWidget=Canvas;
  auto Border=WidgetTree->ConstructWidget<UBorder>();Border->SetBrushColor(FLinearColor::Transparent);Border->SetPadding(FMargin(20,12));
  auto CanvasSlot=Canvas->AddChildToCanvas(Border);CanvasSlot->SetAnchors(FAnchors(.5f,.82f));CanvasSlot->SetAlignment(FVector2D(.5f,.5f));CanvasSlot->SetAutoSize(true);
- Label=WidgetTree->ConstructWidget<UTextBlock>();Label->SetColorAndOpacity(FSlateColor(FLinearColor::White));Label->SetJustification(ETextJustify::Center);
- FSlateFontInfo Font=Label->GetFont();Font.Size=22;Label->SetFont(Font);Border->SetContent(Label);
- PhoneLabel=WidgetTree->ConstructWidget<UTextBlock>();
- PhoneLabel->SetText(FText::FromString(TEXT("[ F ]  查看手机")));
- PhoneLabel->SetColorAndOpacity(FSlateColor(FLinearColor(.86f,.82f,.73f,1.f)));
- FSlateFontInfo HintFont=PhoneLabel->GetFont();
- if(auto Face=LoadObject<UFont>(nullptr,TEXT("/Game/Gameplay/UI/Inspect/SimplifiedChinese/SourceHanSansSC-ExtraLight_Font.SourceHanSansSC-ExtraLight_Font"))) {
-  HintFont.FontObject=Face;
-  HintFont.TypefaceFontName=TEXT("Default");
- }
- HintFont.Size=30;
- PhoneLabel->SetFont(HintFont);
+ auto* Pickup=WidgetTree->ConstructWidget<UHorizontalBox>();
+ Border->SetContent(Pickup);
+ JiwuKeyUI::Add(WidgetTree,Pickup,TEXT("E"),true,22);
+ Label=JiwuKeyUI::Add(WidgetTree,Pickup,TEXT("拾取手机"),false,22);
+ auto* Inbox=WidgetTree->ConstructWidget<UHorizontalBox>();
+ PhoneLabel=Inbox;
+ JiwuKeyUI::Add(WidgetTree,Inbox,TEXT("F"),true,24);
+ JiwuKeyUI::Add(WidgetTree,Inbox,TEXT("查看手机"),false,24);
  auto PhoneSlot=Canvas->AddChildToCanvas(PhoneLabel);
  PhoneSlot->SetAnchors(FAnchors(1.f,1.f));
  PhoneSlot->SetAlignment(FVector2D(1.f,1.f));
  PhoneSlot->SetAutoSize(true);
  PhoneSlot->SetPosition(FVector2D(-72.f,-48.f));
  PhoneLabel->SetVisibility(ESlateVisibility::Collapsed);
+ NewMessageLabel=WidgetTree->ConstructWidget<UTextBlock>();
+ NewMessageLabel->SetText(FText::FromString(TEXT("收到新消息")));
+ NewMessageLabel->SetFont(JiwuKeyUI::Regular(23));
+ NewMessageLabel->SetColorAndOpacity(FSlateColor(FLinearColor::White));
+ NewMessageLabel->SetVisibility(ESlateVisibility::Collapsed);
+ auto* NoticeSlot=Canvas->AddChildToCanvas(NewMessageLabel);
+ // Share the radio subtitle's vertical anchor to preserve separation at any height.
+ NoticeSlot->SetAnchors(FAnchors(.5f,.9f));
+ NoticeSlot->SetAlignment(FVector2D(.5f,1.f));
+ NoticeSlot->SetAutoSize(true);
+ NoticeSlot->SetPosition(FVector2D(0.f,-56.f));
  SetVisibility(ESlateVisibility::HitTestInvisible);
  return Super::RebuildWidget();
 }
 void UPhoneStoryHint::SetMessage(const FString& Message) {
- if(PhoneLabel)PhoneLabel->SetVisibility(ESlateVisibility::Collapsed);
- if(Label)Label->SetText(FText::FromString(Message));
- SetVisibility(Message.IsEmpty()?ESlateVisibility::Collapsed:ESlateVisibility::HitTestInvisible);
+ SetPhoneAvailable(false);
+ if(Label){Label->GetParent()->SetVisibility(Message.IsEmpty()?ESlateVisibility::Collapsed:ESlateVisibility::HitTestInvisible);Label->SetText(FText::FromString(Message));}
+ const bool NoticeVisible=NewMessageLabel && NewMessageLabel->GetVisibility()!=ESlateVisibility::Collapsed;
+ SetVisibility(Message.IsEmpty()&&!NoticeVisible?ESlateVisibility::Collapsed:ESlateVisibility::HitTestInvisible);
 }
-void UPhoneStoryHint::ShowPhoneHint() {
- if(Label)Label->SetText(FText::GetEmpty());
- if(PhoneLabel)PhoneLabel->SetVisibility(ESlateVisibility::HitTestInvisible);
+void UPhoneStoryHint::SetPhoneAvailable(bool Available) {
+ PhoneAvailable=Available;
+ if(!Available) {
+  if(PhoneLabel)PhoneLabel->SetVisibility(ESlateVisibility::Collapsed);
+  return;
+ }
+ if(Label)Label->GetParent()->SetVisibility(ESlateVisibility::Collapsed);
  SetVisibility(ESlateVisibility::HitTestInvisible);
+}
+void UPhoneStoryHint::NativeTick(const FGeometry& Geometry,float Delta) {
+ Super::NativeTick(Geometry,Delta);
+ if(!PhoneLabel||!PhoneAvailable)return;
+ auto* PC=GetOwningPlayer();
+ auto* Instance=GetGameInstance();
+ auto* Layout=Instance?Instance->GetSubsystem<UPromptLayoutSubsystem>():nullptr;
+ const bool Playing=PC && PC->GetPawn() && !PC->bShowMouseCursor && !PC->IsLookInputIgnored()
+  && !UGameplayStatics::IsGamePaused(this) && !(Layout && Layout->HasOpenItemScreen());
+ PhoneLabel->SetVisibility(Playing?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
+}
+void UPhoneStoryHint::ShowNewMessage() {
+ if(NewMessageLabel && GetWorld()) {
+  NewMessageLabel->SetVisibility(ESlateVisibility::HitTestInvisible);
+  GetWorld()->GetTimerManager().SetTimer(NewMessageTimer,this,&UPhoneStoryHint::HideNewMessage,1.f,false);
+ }
+ SetVisibility(ESlateVisibility::HitTestInvisible);
+}
+void UPhoneStoryHint::HideNewMessage() {
+ if(NewMessageLabel)NewMessageLabel->SetVisibility(ESlateVisibility::Collapsed);
+ if(!PhoneAvailable && Label && Label->GetText().IsEmpty())
+  SetVisibility(ESlateVisibility::Collapsed);
 }
 
 TSharedRef<SWidget> UPhoneConversationPanel::RebuildWidget() {
@@ -262,6 +299,7 @@ void APhoneStoryDirector::ResumePhoneGame() {
 }
 void APhoneStoryDirector::MakeDeskPhone() {
  FActorSpawnParameters P;P.Owner=this;DeskPhone=GetWorld()->SpawnActor<AActor>(AActor::StaticClass(),GetActorTransform(),P);
+ DeskPhone->Tags.AddUnique(TEXT("JiwuDeskPickup"));
  auto Root=NewObject<USceneComponent>(DeskPhone);DeskPhone->SetRootComponent(Root);Root->RegisterComponent();Root->SetWorldTransform(GetActorTransform());
  TArray<UStaticMeshComponent*> Meshes;Phone->GetComponents(Meshes);
  auto PhoneRoot=Phone->GetRootComponent();
@@ -284,7 +322,7 @@ bool APhoneStoryDirector::LookingAtDeskPhone() const {
 void APhoneStoryDirector::SendStoryMessage(const FString& ID,const FString& Message) {
  if(!PickedUp||HasID(Screen,ID))return;
  Call(Phone,TEXT("ReceiveSMS"),{{TEXT("Sender"),TEXT("陈先生")},{TEXT("Message"),Message},{TEXT("StoryID"),ID}});
- if(HasID(Screen,ID)){HintPending=true;if(Hint)Hint->ShowPhoneHint();}
+ if(HasID(Screen,ID)){HintPending=true;if(Hint)Hint->ShowNewMessage();}
 }
 void APhoneStoryDirector::PickUpPhone() {
  if(!Initialized||PickedUp)return;PickedUp=true;if(DeskPhone){DeskPhone->Destroy();DeskPhone=nullptr;PickupBox=nullptr;}SavePickup();
@@ -303,7 +341,12 @@ void APhoneStoryDirector::Tick(float Delta) {
  auto PC=UGameplayStatics::GetPlayerController(this,0);if(!PC||!PC->GetPawn())return;
  if(Bench)Bench->DisableInput(PC);
  if(FParse::Param(FCommandLine::Get(),TEXT("PhoneStorySelfTest")))RunAcceptanceProbe(Delta);
- if(!PickedUp) {const bool Looking=LookingAtDeskPhone();SetHint(Looking?TEXT("按 E 拾取手机"):TEXT(""));if(Looking&&PC->WasInputKeyJustPressed(EKeys::E))PickUpPhone();return;}
+ if(!PickedUp) {
+  const bool Looking=LookingAtDeskPhone();
+  SetHint(Looking?TEXT("拾取手机"):TEXT(""));
+  if(Looking&&PC->WasInputKeyJustPressed(EKeys::E))PickUpPhone();
+  return;
+ }
 
  if(!HasID(Screen,TEXT("L1_Chen_InitialSMS"))) {
   auto Pawn=PC->GetPawn();
@@ -341,8 +384,9 @@ void APhoneStoryDirector::Tick(float Delta) {
  }
  PreviousSentMessageCount=Sent.Num();
  if(PC->WasInputKeyJustPressed(EKeys::F))OpenPhone();
- const int32 Count=Strings(Screen,TEXT("InboxIDs")).Num();if(Count>PreviousMessageCount){HintPending=true;if(Hint)Hint->ShowPhoneHint();}PreviousMessageCount=Count;
+ const int32 Count=Strings(Screen,TEXT("InboxIDs")).Num();if(Count>PreviousMessageCount){HintPending=true;if(Hint)Hint->ShowNewMessage();}PreviousMessageCount=Count;
  if(Bool(Phone,TEXT("PhoneShown"))&&OpeningFromHint){HintPending=false;SetHint(TEXT(""));OpeningFromHint=false;}
+ if(Hint)Hint->SetPhoneAvailable(!Bool(Phone,TEXT("PhoneShown")));
  // The existing reader BodyText is shared by other pages. Restore it outside conversations.
  if(Integer(Screen,TEXT("Page"))!=3) {if(auto Body=Widget(Screen,TEXT("BodyText")))Body->SetVisibility(Integer(Screen,TEXT("Page"))==2?ESlateVisibility::Collapsed:ESlateVisibility::Visible);Conversation->SetVisibility(ESlateVisibility::Collapsed);}
  else {Conversation->SetVisibility(ESlateVisibility::SelfHitTestInvisible);if(auto Body=Widget(Screen,TEXT("BodyText")))Body->SetVisibility(ESlateVisibility::Collapsed);Conversation->UpdateConversation();}
