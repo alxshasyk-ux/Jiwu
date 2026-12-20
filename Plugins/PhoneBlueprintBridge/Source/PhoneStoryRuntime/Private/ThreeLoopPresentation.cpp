@@ -5,11 +5,8 @@
 #include "Components/LightComponent.h"
 #include "Components/ChildActorComponent.h"
 #include "Engine/StaticMesh.h"
-#include "EngineUtils.h"
 #include "Camera/PlayerCameraManager.h"
 #include "GameFramework/Pawn.h"
-#include "GameFramework/PlayerController.h"
-#include "GameFramework/PawnMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "UObject/UnrealType.h"
 #include "Sound/SoundWave.h"
@@ -49,20 +46,6 @@ void AThreeLoopPresentation::BeginPlay(){
   HeadPivot->SetWorldLocationAndRotation(Neck,Body->GetComponentQuat());
   Head->AttachToComponent(HeadPivot,FAttachmentTransformRules::KeepWorldTransform);
  }
- // The single-map layout can lose the actor reference when the door is replaced.
- if (!BedroomDoor && BedroomPassTrigger)
- {
-  const FBox TriggerBounds = BedroomPassTrigger->Bounds.GetBox();
-  for (TActorIterator<AActor> It(GetWorld()); It; ++It)
-  {
-   if (It->GetClass()->GetFName() == TEXT("BP_DoorBase_C") &&
-       TriggerBounds.IsInsideOrOn(It->GetActorLocation()) && FindScene(*It, TEXT("DoorMesh")))
-   {
-    BedroomDoor = *It;
-    break;
-   }
-  }
- }
  if(BedroomDoor){
   BedroomLeaf = FindScene(BedroomDoor, TEXT("DoorMesh"));
   if (BedroomLeaf) BedroomClosedRotation = BedroomLeaf->GetRelativeRotation();
@@ -75,15 +58,6 @@ void AThreeLoopPresentation::BeginPlay(){
  for(auto A:FuneralActors)if(A){HideTree(A,true);A->SetActorEnableCollision(false);}
 }
 void AThreeLoopPresentation::ApplyRound(int32 Loop){
- ReleaseHallScare();
- if (Loop == 4)
- {
-  for (TActorIterator<AActor> It(GetWorld()); It; ++It)
-  {
-   if (It->GetClass()->GetFName() == TEXT("BP_TestHallLightTrigger_C")) HallEncounter = *It;
-   if (It->ActorHasTag(TEXT("TestHallLight1"))) HallEntranceLight = *It;
-  }
- }
  BedroomCrackTriggered=false;HeadYaw=HeadPitch=0;
  if(Body)Body->SetRelativeTransform(BodyRest);
  if(HeadPivot)HeadPivot->SetRelativeRotation(FRotator::ZeroRotator);
@@ -100,55 +74,6 @@ void AThreeLoopPresentation::ApplyRound(int32 Loop){
  }
  if(Loop==3){Flag(BedroomDoor,TEXT("bLocked"),true);Flag(BedroomDoor,TEXT("bAutoCloseWhenUnseen"),false);}
 }
-void AThreeLoopPresentation::ReleaseHallScare()
-{
- if (auto* Controller = ScareController.Get())
- {
-  Controller->SetIgnoreMoveInput(false);
-  Controller->SetIgnoreLookInput(false);
- }
- if (auto* Light = ScareFillLight.Get()) Light->SetVisibility(true);
- ScareController.Reset();
- ScareFillLight.Reset();
-}
-
-void AThreeLoopPresentation::EndPlay(const EEndPlayReason::Type Reason)
-{
- ReleaseHallScare();
- Super::EndPlay(Reason);
-}
-
-void AThreeLoopPresentation::UpdateHallScare()
-{
- // The encounter hides 4.1 on overlap and marks completion when the final fade clears.
- auto* Encounter = HallEncounter.Get();
- if (!Encounter || !HallEntranceLight.IsValid() || !HallEntranceLight->IsHidden() ||
-     !ReadFlag(Encounter, TEXT("FourthLoopInitialized")) || ReadFlag(Encounter, TEXT("ScareCompleted")))
- {
-  ReleaseHallScare();
-  return;
- }
- auto* Controller = UGameplayStatics::GetPlayerController(this, 0);
- if (!Controller || !Controller->GetPawn())
- {
-  ReleaseHallScare();
-  return;
- }
- if (ScareController.Get() != Controller)
- {
-  ReleaseHallScare();
-  ScareController = Controller;
-  Controller->SetIgnoreMoveInput(true);
-  Controller->SetIgnoreLookInput(true);
-  APawn* Pawn = Controller->GetPawn();
-  if (auto* Movement = Pawn->GetMovementComponent()) Movement->StopMovementImmediately();
-  Pawn->ConsumeMovementInputVector();
-  if (auto* Light = FindScene(Pawn, TEXT("ChestFillLight")); Light && Light->IsVisible())
-   ScareFillLight = Light;
- }
- if (auto* Light = ScareFillLight.Get()) Light->SetVisibility(false);
-}
-
 void AThreeLoopPresentation::Tick(float Dt){
  Super::Tick(Dt);
  auto P=LoopManager?FindFProperty<FIntProperty>(LoopManager->GetClass(),TEXT("CurrentLoop")):nullptr;
@@ -157,7 +82,6 @@ void AThreeLoopPresentation::Tick(float Dt){
   if (LastLoop == 3 && BedroomLeaf) BedroomLeaf->SetRelativeRotation(BedroomClosedRotation);
   LastLoop=Loop;ApplyRound(Loop);
  }
- if (Loop == 4) UpdateHallScare();
  const bool PaperVisible=Loop==2||Loop==3;
  HideTree(PaperMan,!PaperVisible);if(PaperMan)PaperMan->SetActorEnableCollision(PaperVisible);
  if(Body){Body->SetVisibility(PaperVisible,false);Body->SetRelativeTransform(BodyRest);}

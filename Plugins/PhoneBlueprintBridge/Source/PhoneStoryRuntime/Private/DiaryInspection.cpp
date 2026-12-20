@@ -1,6 +1,4 @@
 #include "DiaryInspection.h"
-#include "Materials/MaterialInstanceDynamic.h"
-#include "Engine/Texture2D.h"
 
 #include "Blueprint/WidgetTree.h"
 #include "Brushes/SlateColorBrush.h"
@@ -49,7 +47,7 @@ const TCHAR* Entries[]={
  TEXT("終於買到一直想要的收音機了！\n\n以後晚上回來就可以一邊聽歌，一邊做自己的事情。\n\n今天還買了幾張新的海報，等有空就把房間重新佈置一下。\n\n生活好像正在慢慢變好。"),
  TEXT("最近大廈的水管好像出了問題，晚上總能聽見奇怪的滴水聲。\n\n街坊們說這棟樓以前就有不少怪事，房東還特意找了一位姓陳的風水先生過來。\n\n陳先生說只是大廈的風水出了問題，不用太擔心。\n\n希望真的沒甚麼事吧。"),
  TEXT("今天陳先生又來了。\n\n他問了我的出生年月，還說我的房間有些特別。\n\n他說明天會再過來一趟，讓我早點回家等他。\n\n總覺得他說話有些奇怪，不過可能是我想多了。\n\n對了，答應了婆婆星期日陪她去買菜，千萬不要忘記。")};
-constexpr int32 WrittenPages=5,TotalPages=6;
+constexpr int32 WrittenPages=5,TotalPages=6,AllRead=(1<<WrittenPages)-1;
 
 const FLinearColor PaperFallback(0.86f,0.79f,0.64f,1.f);
 const FLinearColor Ink(0.105f,0.068f,0.040f,0.98f);
@@ -71,12 +69,8 @@ FButtonStyle MakeButtonStyle() {
 
 TSharedRef<SWidget> UDiaryReader::RebuildWidget() {
  SetIsFocusable(true);
- // Keep the reader hit-testable across the whole screen so mouse-wheel page turns
- // are routed to NativeOnMouseWheel even when the cursor is over the paper.
- SetVisibility(ESlateVisibility::Visible);
  if(!WidgetTree)WidgetTree=NewObject<UWidgetTree>(this,TEXT("WidgetTree"));
  UCanvasPanel* Canvas=WidgetTree->ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(),TEXT("DiaryReaderRoot"));
- Canvas->SetVisibility(ESlateVisibility::Visible);
  WidgetTree->RootWidget=Canvas;
 
  UImage* Shade=WidgetTree->ConstructWidget<UImage>(UImage::StaticClass(),TEXT("DiaryBackdrop"));
@@ -299,9 +293,6 @@ TSharedRef<SWidget> UDiaryReader::RebuildWidget() {
  Next->OnClicked.AddDynamic(this,&UDiaryReader::NextClicked);
  UHorizontalBoxSlot* NextSlot=Controls->AddChildToHorizontalBox(Next);
  NextSlot->SetPadding(FMargin(0,0,12,0));NextSlot->SetVerticalAlignment(VAlign_Center);
- UButton* Language=CreateButton(TEXT("DiaryLanguage"),TEXT("简体辅助"),LanguageLabel);
- Language->OnClicked.AddDynamic(this,&UDiaryReader::ToggleLanguage);
- Controls->AddChildToHorizontalBox(Language)->SetPadding(FMargin(0,0,12,0));
  TObjectPtr<UTextBlock> CloseLabel=nullptr;
  CloseButton=CreateButton(TEXT("DiaryClose"),TEXT("合上日記"),CloseLabel);
  CloseButton->OnClicked.AddDynamic(this,&UDiaryReader::CloseClicked);
@@ -309,7 +300,7 @@ TSharedRef<SWidget> UDiaryReader::RebuildWidget() {
  CloseSlot->SetPadding(FMargin(0,0,8,0));CloseSlot->SetVerticalAlignment(VAlign_Center);
 
  UTextBlock* Hint=MakeText(TEXT("DiaryHint"),15.f,FLinearColor(0.90f,0.84f,0.70f,0.62f),false);
- Hint->SetText(FText::FromString(TEXT("← / → 翻頁　·　滑鼠滾輪　·　T 切換繁簡　·　E / Esc 合上日記")));
+ Hint->SetText(FText::FromString(TEXT("← / → 翻頁　·　滑鼠滾輪　·　E / Esc 合上日記")));
  Hint->SetJustification(ETextJustify::Center);
  Column->AddChildToVerticalBox(Hint)->SetPadding(FMargin(0,8,0,0));
 
@@ -323,17 +314,9 @@ void UDiaryReader::ApplyContent(FDiaryPageWidgets& P,int32 Index) {
  if(!Diary)return;
  const bool bWritten=Index>=0&&Index<WrittenPages;
  UTexture2D* PageTex=Diary->PageTextures.IsValidIndex(Index)?Diary->PageTextures[Index]:nullptr;
- if(Diary->bSimplified && bWritten && Diary->SimplifiedPages.IsValidIndex(Index) && Diary->SimplifiedPages[Index])
-  PageTex=Diary->SimplifiedPages[Index];
  const bool bBaked=P.PageImage&&PageTex;
  if(P.PageImage){
-  if(bBaked){
-   UMaterialInterface* Style=bWritten?Diary->InkMaterial.Get():Diary->PaperMaterial.Get();
-   if(Style){
-    P.PageImage->SetBrushFromMaterial(Style);
-    if(auto* MID=P.PageImage->GetDynamicMaterial()) MID->SetTextureParameterValue(TEXT("PageTexture"),PageTex);
-   }else P.PageImage->SetBrushFromTexture(PageTex);
-   P.PageImage->SetVisibility(ESlateVisibility::HitTestInvisible);}
+  if(bBaked){P.PageImage->SetBrushFromTexture(PageTex);P.PageImage->SetVisibility(ESlateVisibility::HitTestInvisible);}
   else P.PageImage->SetVisibility(ESlateVisibility::Collapsed);
  }
  const ESlateVisibility Written=bBaked?ESlateVisibility::Collapsed:(bWritten?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
@@ -351,8 +334,7 @@ void UDiaryReader::UpdateControls() {
  if(!Diary)return;
  const bool bPrev=Diary->CurrentPage>0;
  const bool bNext=Diary->CurrentPage<TotalPages-1;
- if(LanguageLabel)LanguageLabel->SetText(FText::FromString(Diary->bSimplified?TEXT("繁體原稿"):TEXT("简体辅助")));
- if(Counter)Counter->SetText(FText::FromString(FString::Printf(TEXT("%d / %d"),Diary->CurrentPage+1,TotalPages)));
+ if(Counter)Counter->SetText(FText::FromString(FString::Printf(TEXT("第 %d 頁 · 共 %d 頁"),Diary->CurrentPage+1,TotalPages)));
  if(Previous)Previous->SetIsEnabled(bPrev);
  if(Next)Next->SetIsEnabled(bNext);
  if(PreviousLabel)PreviousLabel->SetColorAndOpacity(FSlateColor(FLinearColor(Cream.R,Cream.G,Cream.B,bPrev?Cream.A:0.28f)));
@@ -368,8 +350,6 @@ void UDiaryReader::ApplyFlipTransform(float T) {
  if(!PageB.Layer)return;
  const float Smooth=T*T*(3.f-2.f*T);
  const float Lift=FMath::Sin(PI*T);
- if(PageB.PageImage && Diary && Diary->InkMaterial)
-  if(auto* MID=PageB.PageImage->GetDynamicMaterial()) MID->SetScalarParameterValue(TEXT("FlipAlpha"),Lift);
  const float ScaleX=FlipDirection>=0?FMath::Lerp(1.f,0.002f,Smooth):FMath::Lerp(0.002f,1.f,Smooth);
  FWidgetTransform Transform;
  Transform.Scale=FVector2D(ScaleX,1.f+0.012f*Lift);
@@ -403,16 +383,11 @@ void UDiaryReader::TickFlip(float DeltaSeconds) {
  ApplyFlipTransform(T);
  if(FlipTime>=FlipDuration)FinishFlip();
 }
-void ADiaryInspection::ToggleAssistance(){
- if(ReaderOpen&&Reader){bSimplified=!bSimplified;Reader->RefreshPage();}
-}
-void UDiaryReader::ToggleLanguage(){if(Diary)Diary->ToggleAssistance();SetKeyboardFocus();}
 void UDiaryReader::PreviousClicked(){if(Diary)Diary->PreviousPage();SetKeyboardFocus();}
 void UDiaryReader::NextClicked(){if(Diary)Diary->NextPage();SetKeyboardFocus();}
 void UDiaryReader::CloseClicked(){if(Diary)Diary->CloseDiary();}
 FReply UDiaryReader::NativeOnPreviewKeyDown(const FGeometry& Geometry,const FKeyEvent& Event) {
  const FKey Key=Event.GetKey();
- if(Key==EKeys::T){if(!Event.IsRepeat())ToggleLanguage();return FReply::Handled();}
  if(Key==EKeys::Escape||Key==EKeys::E){CloseClicked();return FReply::Handled();}
  if(Key==EKeys::Right||Key==EKeys::D||Key==EKeys::PageDown||Key==EKeys::SpaceBar){if(!Event.IsRepeat())NextClicked();return FReply::Handled();}
  if(Key==EKeys::Left||Key==EKeys::A||Key==EKeys::PageUp){if(!Event.IsRepeat())PreviousClicked();return FReply::Handled();}
@@ -435,22 +410,6 @@ bool ADiaryInspection::ConfigureHandwritingFont(UFont* Font,UFontFace* Face) {
 #endif
  return true;
 }
-bool ADiaryInspection::IsFourthLoop() const {
- if(!IsValid(LoopManager))return false;
- const FIntProperty* Loop=FindFProperty<FIntProperty>(LoopManager->GetClass(),TEXT("CurrentLoop"));
- return Loop && Loop->GetPropertyValue_InContainer(LoopManager)==4;
-}
-void ADiaryInspection::UpdateAvailability() {
- if(!InteractionBox||!IsValid(DiaryActor))return;
- const bool Available=IsFourthLoop();
- const auto Mode=Available?ECollisionEnabled::QueryOnly:ECollisionEnabled::NoCollision;
- if(InteractionBox->GetCollisionEnabled()!=Mode)InteractionBox->SetCollisionEnabled(Mode);
- if(Available)DiaryActor->Tags.AddUnique(TEXT("ShowInteractPrompt"));
- else {
-  DiaryActor->Tags.Remove(TEXT("ShowInteractPrompt"));
-  if(ReaderOpen)FinishInspection(false);
- }
-}
 void ADiaryInspection::BeginPlay() {
  Super::BeginPlay();Controller=UGameplayStatics::GetPlayerController(this,0);
  if(!DiaryActor)return;
@@ -459,7 +418,6 @@ void ADiaryInspection::BeginPlay() {
  InteractionBox->SetupAttachment(DiaryActor->GetRootComponent());InteractionBox->SetRelativeLocation(Bounds.GetCenter());
  InteractionBox->SetBoxExtent(Bounds.GetExtent()+FVector(.5f));InteractionBox->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
  InteractionBox->SetCollisionResponseToAllChannels(ECR_Ignore);InteractionBox->SetCollisionResponseToChannel(ECC_Visibility,ECR_Block);InteractionBox->SetGenerateOverlapEvents(false);InteractionBox->RegisterComponent();
- UpdateAvailability();
  TaskRecorded=TaskFunction(TEXT("WasCompleted"));
  if(!bUseNativeInteraction)
   if(auto Viewport=GetWorld()->GetGameViewport()) {
@@ -471,7 +429,7 @@ void ADiaryInspection::BeginPlay() {
   }
 }
 bool ADiaryInspection::IsLookingAtDiary() const {
- if(!IsFourthLoop()||!Controller||!Controller->GetPawn()||!DiaryActor)return false;
+ if(!Controller||!Controller->GetPawn()||!DiaryActor)return false;
  FVector Start;FRotator Rotation;Controller->GetPlayerViewPoint(Start,Rotation);
  FCollisionQueryParams Params;Params.AddIgnoredActor(Controller->GetPawn());Params.AddIgnoredActor(this);
  FHitResult Hit;
@@ -479,7 +437,6 @@ bool ADiaryInspection::IsLookingAtDiary() const {
 }
 void ADiaryInspection::Tick(float DeltaSeconds) {
  Super::Tick(DeltaSeconds);
- UpdateAvailability();
  ReopenDelay=FMath::Max(0.f,ReopenDelay-DeltaSeconds);
  if(!Controller)Controller=UGameplayStatics::GetPlayerController(this,0);
  if(ReaderOpen&&Reader)Reader->TickFlip(DeltaSeconds);
@@ -489,8 +446,8 @@ void ADiaryInspection::Tick(float DeltaSeconds) {
  if(Looking&&ReopenDelay<=0&&Controller->WasInputKeyJustPressed(EKeys::E))OpenDiary();
 }
 bool ADiaryInspection::OpenDiary() {
- if(!IsFourthLoop()||ReaderOpen||!Controller||!DiaryActor||Controller->IsLookInputIgnored()||ReopenDelay>0)return false;
- bSimplified=false;CurrentPage=0;ReadPageMask|=1;ReaderOpen=true;
+ if(ReaderOpen||!Controller||!DiaryActor||Controller->IsLookInputIgnored()||ReopenDelay>0)return false;
+ CurrentPage=0;ReadPageMask|=1;ReaderOpen=true;
  RestoreCursor=Controller->bShowMouseCursor;
  SuppressedLook=!Controller->IsLookInputIgnored();SuppressedMove=!Controller->IsMoveInputIgnored();
  if(SuppressedLook)Controller->SetIgnoreLookInput(true);if(SuppressedMove)Controller->SetIgnoreMoveInput(true);
@@ -528,7 +485,7 @@ void ADiaryInspection::FinishInspection(bool CanComplete) {
   Controller->bShowMouseCursor=RestoreCursor;Controller->SetInputMode(FInputModeGameOnly());
  }
  SuppressedLook=false;SuppressedMove=false;
- if(CanComplete&&TaskManager&&!TaskRecorded){TaskFunction(TEXT("RecordCompleted"));TaskRecorded=TaskFunction(TEXT("WasCompleted"));}
+ if(CanComplete&&ReadPageMask==AllRead&&!TaskRecorded){TaskFunction(TEXT("RecordCompleted"));TaskRecorded=TaskFunction(TEXT("WasCompleted"));}
 }
 void ADiaryInspection::CloseDiary(){FinishInspection(true);}
 void ADiaryInspection::EndPlay(const EEndPlayReason::Type Reason) {
