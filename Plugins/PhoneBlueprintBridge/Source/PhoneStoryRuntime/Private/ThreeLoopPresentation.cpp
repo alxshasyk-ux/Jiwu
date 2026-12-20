@@ -362,7 +362,7 @@ void AThreeLoopPresentation::UpdateBroom(int32 Loop, float Dt)
   BroomTime = -1.f;
   return;
  }
- if (LastLoop != 2)
+ if (!Broom.IsValid())
  {
   for (TActorIterator<AStaticMeshActor> It(GetWorld()); It; ++It)
   {
