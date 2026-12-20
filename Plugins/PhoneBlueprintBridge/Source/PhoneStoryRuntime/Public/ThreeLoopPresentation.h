@@ -29,6 +29,13 @@ public:
  UPROPERTY(BlueprintReadOnly,Category="Head") float HeadYaw=0;
  UPROPERTY(BlueprintReadOnly,Category="Head") float HeadPitch=0;
 private:
+ UPROPERTY() TObjectPtr<class USoundWave> BroomSound;
+ TWeakObjectPtr<UStaticMeshComponent> Broom;
+ FTransform BroomRest;
+ ECollisionEnabled::Type BroomCollision = ECollisionEnabled::NoCollision;
+ EComponentMobility::Type BroomMobility = EComponentMobility::Static;
+ float BroomTime = -1.f;
+ void UpdateBroom(int32 Loop, float Dt);
  UPROPERTY() TObjectPtr<class UMaterialInterface> TelevisionMaterial;
  UPROPERTY(Transient) TObjectPtr<class UMediaPlayer> TelevisionPlayer;
  UPROPERTY(Transient) TObjectPtr<class UMediaTexture> TelevisionTexture;
@@ -70,6 +77,9 @@ private:
  bool bBedroomKnockPlayed = false;
  FRotator BedroomClosedRotation;
  float SlamProgress = 0.f;
+ bool FourthBedroomSlam = false;
+ bool FourthBedroomSlamDone = false;
+ FRotator FourthBedroomOpenRotation;
  TMap<TWeakObjectPtr<AActor>,bool> OriginalCollision;
  void ApplyRound(int32 Loop);
 };
