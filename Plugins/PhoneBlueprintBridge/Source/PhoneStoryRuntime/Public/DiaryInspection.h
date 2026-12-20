@@ -5,7 +5,6 @@
 #include "GameFramework/Actor.h"
 #include "DiaryInspection.generated.h"
 
-class UMaterialInterface;
 class UTextBlock;
 class UButton;
 class UFont;
@@ -64,9 +63,7 @@ private:
 	float FlipTime=-1.f;
 	float FlipDuration=0.5f;
 	int32 FlipDirection=0;
-	UPROPERTY() TObjectPtr<UTextBlock> LanguageLabel;
- UFUNCTION() void ToggleLanguage();
- UFUNCTION() void PreviousClicked();
+	UFUNCTION() void PreviousClicked();
 	UFUNCTION() void NextClicked();
 	UFUNCTION() void CloseClicked();
 	void ApplyContent(FDiaryPageWidgets& Page,int32 Index);
@@ -86,10 +83,7 @@ public:
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 	UPROPERTY(EditInstanceOnly,BlueprintReadWrite,Category="Diary") TObjectPtr<AActor> DiaryActor;
 	UPROPERTY(EditInstanceOnly,BlueprintReadWrite,Category="Diary") TObjectPtr<AActor> TaskManager;
-	UPROPERTY(EditInstanceOnly,BlueprintReadWrite,Category="Diary") TObjectPtr<AActor> LoopManager;
-	UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Diary") FName TaskID=TEXT("L4_DiaryViewed");
-	bool IsFourthLoop() const;
-	void UpdateAvailability();
+	UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Diary") FName TaskID=TEXT("L2_DiaryViewed");
 	UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Diary") float InteractionDistance=210.f;
 	UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Diary") TObjectPtr<UFont> HandwritingFont;
 	UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Diary") TObjectPtr<UTexture2D> PaperTexture;
@@ -104,13 +98,7 @@ public:
 	UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Diary") TObjectPtr<UTexture2D> BackdropTexture;
 	/** When true the player interaction system owns the prompt and the E key; this actor only opens and reads. */
 	UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Diary") bool bUseNativeInteraction=false;
-	UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Diary") TArray<TObjectPtr<UTexture2D>> SimplifiedPages;
- UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Diary") TObjectPtr<UMaterialInterface> PaperMaterial;
- UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Diary") TObjectPtr<UMaterialInterface> InkMaterial;
- UPROPERTY(Transient,BlueprintReadOnly,Category="Diary") bool bSimplified=false;
- UPROPERTY(Transient,BlueprintReadOnly,Category="Diary") int32 CurrentPage=0;
- UFUNCTION(BlueprintPure,Category="Diary") int32 GetCurrentPageIndex() const {return CurrentPage;}
- UFUNCTION(BlueprintCallable,Category="Diary") void ToggleAssistance();
+	UPROPERTY(Transient,BlueprintReadOnly,Category="Diary") int32 CurrentPage=0;
 	UPROPERTY(Transient,BlueprintReadOnly,Category="Diary") int32 ReadPageMask=0;
 	UPROPERTY(Transient,BlueprintReadOnly,Category="Diary") int32 PageFlipCount=0;
 	UPROPERTY(Transient,BlueprintReadOnly,Category="Diary") bool ReaderOpen=false;
