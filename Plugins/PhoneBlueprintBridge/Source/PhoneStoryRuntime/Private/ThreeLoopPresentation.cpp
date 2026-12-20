@@ -1,4 +1,6 @@
 #include "ThreeLoopPresentation.h"
+#include "GameFramework/PawnMovementComponent.h"
+#include "GameFramework/PlayerController.h"
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/TimelineComponent.h"
@@ -17,8 +19,6 @@
 #include "Sound/SoundAttenuation.h"
 #include "Camera/PlayerCameraManager.h"
 #include "GameFramework/Pawn.h"
-#include "GameFramework/PlayerController.h"
-#include "GameFramework/PawnMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "UObject/UnrealType.h"
 #include "Sound/SoundWave.h"
@@ -65,20 +65,6 @@ void AThreeLoopPresentation::BeginPlay(){
   HeadPivot->SetupAttachment(Body);HeadPivot->RegisterComponent();
   HeadPivot->SetWorldLocationAndRotation(Neck,Body->GetComponentQuat());
   Head->AttachToComponent(HeadPivot,FAttachmentTransformRules::KeepWorldTransform);
- }
- // The single-map layout can lose the actor reference when the door is replaced.
- if (!BedroomDoor && BedroomPassTrigger)
- {
-  const FBox TriggerBounds = BedroomPassTrigger->Bounds.GetBox();
-  for (TActorIterator<AActor> It(GetWorld()); It; ++It)
-  {
-   if (It->GetClass()->GetFName() == TEXT("BP_DoorBase_C") &&
-       TriggerBounds.IsInsideOrOn(It->GetActorLocation()) && FindScene(*It, TEXT("DoorMesh")))
-   {
-    BedroomDoor = *It;
-    break;
-   }
-  }
  }
  if(BedroomDoor){
   BedroomLeaf = FindScene(BedroomDoor, TEXT("DoorMesh"));
