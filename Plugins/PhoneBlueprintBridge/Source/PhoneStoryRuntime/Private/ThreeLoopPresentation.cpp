@@ -33,6 +33,8 @@ USceneComponent* FindScene(AActor* A,FName Name){if(!A)return nullptr;TArray<USc
 void HideTree(AActor* A,bool Hide){if(!A)return;A->SetActorHiddenInGame(Hide);TArray<UChildActorComponent*> Cs;A->GetComponents(Cs);for(auto C:Cs)HideTree(C->GetChildActor(),Hide);}
 }
 AThreeLoopPresentation::AThreeLoopPresentation(){
+ static ConstructorHelpers::FObjectFinder<USoundWave> Drop(TEXT("/Game/Gameplay/Broom/S_BroomFall.S_BroomFall"));
+ BroomSound = Drop.Object;
  static ConstructorHelpers::FObjectFinder<UStaticMesh> GhostModel(TEXT("/Game/Ghost/Ghost01.Ghost01"));
  WraithMesh = GhostModel.Object;
  static ConstructorHelpers::FObjectFinder<UMaterialInterface> Arms(TEXT("/Game/Ghost/MI_Ghost01_Arms.MI_Ghost01_Arms"));
@@ -114,6 +116,7 @@ void AThreeLoopPresentation::ApplyRound(int32 Loop){
  for(auto A:FuneralActors)if(A){HideTree(A,Loop!=3);A->SetActorEnableCollision(Loop==3&&OriginalCollision.FindRef(A));}
  if(CrackTimeline)CrackTimeline->Stop();
  SlamProgress = 0.f;
+ FourthBedroomSlam = FourthBedroomSlamDone = false;
  BedroomPassDirection = FVector::ZeroVector;
  bBedroomKnockPlayed = false;
  if (BedroomLeaf && Loop == 3)
@@ -267,7 +270,7 @@ void AThreeLoopPresentation::UpdateWraith(AActor* Encounter)
  const FQuat CloseRotation = View * FRotator(0, 0, -4).Quaternion() * FRotator(0, 90, -19).Quaternion();
  const FVector Face(0.8, 10, 96);
  if (WraithPose)
-  WraithPose->SetScalarParameterValue(TEXT("ArmSeconds"), FMath::Clamp(Now - ScareLookStartedAt - 2.0, 0.0, 1.6));
+  WraithPose->SetScalarParameterValue(TEXT("ArmSeconds"), FMath::Clamp(Now - ScareLookStartedAt - 2.0, 0.0, 2.6));
  const FVector StartFace = WraithStart + Facing.RotateVector(Face * 1.6);
  const FVector Target = Eye + View.GetForwardVector() * 24.0;
  const FQuat Rotation = FQuat::Slerp(Facing, CloseRotation, Lunge);
@@ -331,14 +334,15 @@ void AThreeLoopPresentation::UpdateHallScare()
    const FVector Face = Ghost->GetActorLocation() + FVector(0, 0, 96.f * 1.6f);
    const FQuat LookAt = (Face - Eye).Rotation().Quaternion();
    FRotator Framing = LookAt.Rotator();
-   Framing.Pitch -= 10.f;
+   Framing.Pitch -= 5.f;
    ScareLookTarget = Framing.Quaternion();
   }
  }
- const double LookProgress = FMath::Clamp((GetWorld()->GetTimeSeconds() - ScareLookStartedAt) / 0.2, 0.0, 1.0);
+ const double LookProgress = FMath::Clamp((GetWorld()->GetTimeSeconds() - ScareLookStartedAt) / 0.8, 0.0, 1.0);
  if (LookProgress < 1.0)
  {
-  const double SmoothProgress = LookProgress * LookProgress * (3.0 - 2.0 * LookProgress);
+  const double SmoothProgress = LookProgress * LookProgress * LookProgress *
+   (LookProgress * (6.0 * LookProgress - 15.0) + 10.0);
   Controller->SetControlRotation(FQuat::Slerp(ScareLookStart, ScareLookTarget, SmoothProgress).Rotator());
  }
  else Controller->SetControlRotation(ScareLookTarget.Rotator());
@@ -346,10 +350,71 @@ void AThreeLoopPresentation::UpdateHallScare()
  UpdateWraith(Encounter);
 }
 
+void AThreeLoopPresentation::UpdateBroom(int32 Loop, float Dt)
+{
+ if (Loop != 2)
+ {
+  if (Broom.IsValid() && BroomTime >= 0.f)
+  {
+   Broom->SetWorldTransform(BroomRest);
+   Broom->SetCollisionEnabled(BroomCollision);
+   Broom->SetMobility(BroomMobility);
+  }
+  Broom.Reset();
+  BroomTime = -1.f;
+  return;
+ }
+ if (LastLoop != 2)
+ {
+  for (TActorIterator<AStaticMeshActor> It(GetWorld()); It; ++It)
+  {
+   auto* C = It->GetStaticMeshComponent();
+   if (C && C->GetStaticMesh() && C->GetStaticMesh()->GetFName()==TEXT("SM_Cleaning_Kit_NN_01b")
+       && C->GetComponentLocation().Equals(FVector(-2452,1588,160), 35.))
+   {
+    Broom = C;
+    BroomRest = C->GetComponentTransform();
+    BroomCollision = C->GetCollisionEnabled();
+    BroomMobility = C->Mobility;
+    break;
+   }
+  }
+ }
+ if (!Broom.IsValid() || BroomTime >= 1.46f) return;
+ if (BroomTime < 0.f)
+ {
+  auto* Player = UGameplayStatics::GetPlayerPawn(this,0);
+  if (!Player) return;
+  const FVector Delta = Player->GetActorLocation()-BroomRest.GetLocation();
+  if (FMath::Abs(Delta.Z)>155 || Delta.Size2D()>700 || Delta.X>10) return;
+  Broom->SetMobility(EComponentMobility::Movable);
+  Broom->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+  BroomTime = 0.f;
+ }
+ const float Previous = BroomTime;
+ BroomTime += Dt;
+ // The two impacts in the recording occur at 0.03 and 0.59 seconds.
+ if (Previous < .69f && BroomTime >= .69f && BroomSound)
+  UGameplayStatics::PlaySoundAtLocation(this,BroomSound,BroomRest.GetLocation()+FVector(-80,-96,4),2.f,1.f,BroomTime-.69f);
+ const float T = FMath::Min(BroomTime/.72f,1.f);
+ float Angle = 108.75f*(.15f*T+.85f*T*T);
+ const float Bounce = (BroomTime-.72f)/.56f;
+ if (Bounce>0 && Bounce<1) Angle -= 12.f*4.f*Bounce*(1.f-Bounce);
+ const float Settle = (BroomTime-1.28f)/.18f;
+ if (Settle>0 && Settle<1) Angle -= 1.6f*4.f*Settle*(1.f-Settle);
+ // Pivot on the outside bristles. Keep their lowest point on the tile.
+ const FVector Edge = BroomRest.TransformVector(FVector(-30.2,25.4,.7));
+ const FQuat Tilt(FVector(.768375,-.64,0).GetSafeNormal(),FMath::DegreesToRadians(Angle));
+ FVector Offset = Edge-Tilt.RotateVector(Edge);
+ Offset.Z = FMath::Max(0.,-Tilt.RotateVector(Edge).Z);
+ Broom->SetWorldLocationAndRotation(BroomRest.GetLocation()+Offset,Tilt*BroomRest.GetRotation());
+}
+
 void AThreeLoopPresentation::Tick(float Dt){
  Super::Tick(Dt);
  auto P=LoopManager?FindFProperty<FIntProperty>(LoopManager->GetClass(),TEXT("CurrentLoop")):nullptr;
  if(!P)return;const int32 Loop=P->GetPropertyValue_InContainer(LoopManager);
+ if (Loop==2 || LastLoop==2) UpdateBroom(Loop,Dt);
  if(Loop!=LastLoop){
   if (LastLoop == 3 && BedroomLeaf) BedroomLeaf->SetRelativeRotation(BedroomClosedRotation);
   LastLoop=Loop;ApplyRound(Loop);
@@ -358,6 +423,36 @@ void AThreeLoopPresentation::Tick(float Dt){
  {
   UpdateHallScare();
   UpdateTelevision();
+  if (BedroomDoor && BedroomLeaf && !FourthBedroomSlamDone)
+  {
+   Flag(BedroomDoor,TEXT("bAutoCloseWhenUnseen"),false);
+   auto* Pawn = UGameplayStatics::GetPlayerPawn(this,0);
+   if (!FourthBedroomSlam && Pawn && bTelevisionTriggered)
+   {
+    const FVector Local = BedroomDoor->GetActorTransform().InverseTransformPosition(Pawn->GetActorLocation());
+    if (Local.Y < -110.f && Local.Y > -650.f && FMath::Abs(Local.X)<260.f && FMath::Abs(Local.Z)<180.f)
+    {
+     FourthBedroomSlam = true;
+     FourthBedroomOpenRotation = BedroomLeaf->GetRelativeRotation();
+     SlamProgress = 0.f;
+     TArray<UTimelineComponent*> Timelines;
+     BedroomDoor->GetComponents(Timelines);
+     for (auto* Timeline : Timelines) Timeline->Stop();
+    }
+   }
+   if (FourthBedroomSlam)
+   {
+    SlamProgress = FMath::Min(1.f,SlamProgress + Dt / BedroomSlamSeconds);
+    BedroomLeaf->SetRelativeRotation(FMath::Lerp(FourthBedroomOpenRotation,BedroomClosedRotation,FMath::Square(SlamProgress)));
+    if (SlamProgress >= 1.f)
+    {
+     FourthBedroomSlamDone = true;
+     Flag(BedroomDoor,TEXT("IsOpen"),false);
+     if (BedroomSlamSound)
+      UGameplayStatics::PlaySoundAtLocation(this,BedroomSlamSound,BedroomLeaf->GetComponentLocation(),3.5f);
+    }
+   }
+  }
  }
  const bool PaperVisible=Loop==2||Loop==3;
  HideTree(PaperMan,!PaperVisible);if(PaperMan)PaperMan->SetActorEnableCollision(PaperVisible);
