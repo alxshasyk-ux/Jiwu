@@ -355,8 +355,7 @@ void AThreeLoopPresentation::UpdateBroom(int32 Loop, float Dt)
   for (TActorIterator<AStaticMeshActor> It(GetWorld()); It; ++It)
   {
    auto* C = It->GetStaticMeshComponent();
-   if (C && C->GetStaticMesh() && C->GetStaticMesh()->GetFName()==TEXT("SM_Cleaning_Kit_NN_01b")
-       && C->GetComponentLocation().Equals(FVector(-2452,1588,160), 35.))
+   if (C && C->GetStaticMesh() && C->GetStaticMesh()->GetFName()==TEXT("SM_Cleaning_Kit_NN_01b"))
    {
     Broom = C;
     BroomRest = C->GetComponentTransform();
@@ -372,7 +371,7 @@ void AThreeLoopPresentation::UpdateBroom(int32 Loop, float Dt)
   auto* Player = UGameplayStatics::GetPlayerPawn(this,0);
   if (!Player) return;
   const FVector Delta = Player->GetActorLocation()-BroomRest.GetLocation();
-  if (FMath::Abs(Delta.Z)>155 || Delta.Size2D()>700 || Delta.X>10) return;
+  if (FMath::Abs(Delta.Z)>155 || Delta.Size2D()>700) return;
   Broom->SetMobility(EComponentMobility::Movable);
   Broom->SetCollisionEnabled(ECollisionEnabled::NoCollision);
   BroomTime = 0.f;
@@ -390,7 +389,7 @@ void AThreeLoopPresentation::UpdateBroom(int32 Loop, float Dt)
  if (Settle>0 && Settle<1) Angle -= 1.6f*4.f*Settle*(1.f-Settle);
  // Pivot on the outside bristles. Keep their lowest point on the tile.
  const FVector Edge = BroomRest.TransformVector(FVector(-30.2,25.4,.7));
- const FQuat Tilt(FVector(.768375,-.64,0).GetSafeNormal(),FMath::DegreesToRadians(Angle));
+ const FQuat Tilt(BroomRest.GetRotation().RotateVector(FVector(-.64,-.768375,0)).GetSafeNormal(),FMath::DegreesToRadians(Angle));
  FVector Offset = Edge-Tilt.RotateVector(Edge);
  Offset.Z = FMath::Max(0.,-Tilt.RotateVector(Edge).Z);
  Broom->SetWorldLocationAndRotation(BroomRest.GetLocation()+Offset,Tilt*BroomRest.GetRotation());
