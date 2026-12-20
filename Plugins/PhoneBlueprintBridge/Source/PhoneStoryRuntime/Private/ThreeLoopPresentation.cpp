@@ -412,7 +412,8 @@ void AThreeLoopPresentation::Tick(float Dt){
   {
    Flag(BedroomDoor,TEXT("bAutoCloseWhenUnseen"),false);
    auto* Pawn = UGameplayStatics::GetPlayerPawn(this,0);
-   if (!FourthBedroomSlam && Pawn && bTelevisionTriggered)
+   if (!FourthBedroomSlam && Pawn && ReadFlag(BedroomDoor,TEXT("IsOpen")) &&
+       FMath::Abs(FMath::FindDeltaAngleDegrees(BedroomClosedRotation.Yaw,BedroomLeaf->GetRelativeRotation().Yaw)) >= 80.f)
    {
     const FVector Local = BedroomDoor->GetActorTransform().InverseTransformPosition(Pawn->GetActorLocation());
     if (Local.Y < -110.f && Local.Y > -650.f && FMath::Abs(Local.X)<260.f && FMath::Abs(Local.Z)<180.f)
