@@ -1,4 +1,9 @@
 #include "DiaryInspection.h"
+#include "JiwuKeyUI.h"
+#include "Widgets/Layout/SBorder.h"
+#include "Widgets/Layout/SBox.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Engine/Texture2D.h"
 
 #include "Blueprint/WidgetTree.h"
 #include "Brushes/SlateColorBrush.h"
@@ -299,10 +304,15 @@ TSharedRef<SWidget> UDiaryReader::RebuildWidget() {
  UHorizontalBoxSlot* CloseSlot=Controls->AddChildToHorizontalBox(CloseButton);
  CloseSlot->SetPadding(FMargin(0,0,8,0));CloseSlot->SetVerticalAlignment(VAlign_Center);
 
- UTextBlock* Hint=MakeText(TEXT("DiaryHint"),15.f,FLinearColor(0.90f,0.84f,0.70f,0.62f),false);
- Hint->SetText(FText::FromString(TEXT("← / → 翻頁　·　滑鼠滾輪　·　E / Esc 合上日記")));
- Hint->SetJustification(ETextJustify::Center);
- Column->AddChildToVerticalBox(Hint)->SetPadding(FMargin(0,8,0,0));
+ auto* HintRow=WidgetTree->ConstructWidget<UHorizontalBox>();
+ for(const TCHAR* Token : {TEXT("←"),TEXT("→"),TEXT("翻頁　·　滑鼠滾輪　·"),TEXT("T"),TEXT("切換繁簡　·"),TEXT("E"),TEXT("/"),TEXT("ESC"),TEXT("合上日記")})
+ {
+  const bool Key=(FCString::Strlen(Token)==1 && *Token!='/') || FCString::Strcmp(Token,TEXT("ESC"))==0;
+  JiwuKeyUI::Add(WidgetTree,HintRow,Token,Key,15);
+ }
+ auto* HintSlot=Column->AddChildToVerticalBox(HintRow);
+ HintSlot->SetHorizontalAlignment(HAlign_Center);
+ HintSlot->SetPadding(FMargin(0,8,0,0));
 
  FinishFlip();
  ApplyContent(PageA,Diary?Diary->CurrentPage:0);
@@ -418,13 +428,20 @@ void ADiaryInspection::BeginPlay() {
  InteractionBox->SetupAttachment(DiaryActor->GetRootComponent());InteractionBox->SetRelativeLocation(Bounds.GetCenter());
  InteractionBox->SetBoxExtent(Bounds.GetExtent()+FVector(.5f));InteractionBox->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
  InteractionBox->SetCollisionResponseToAllChannels(ECR_Ignore);InteractionBox->SetCollisionResponseToChannel(ECC_Visibility,ECR_Block);InteractionBox->SetGenerateOverlapEvents(false);InteractionBox->RegisterComponent();
+ InteractionBox->ComponentTags.AddUnique(TEXT("JiwuDiaryPickup"));
  TaskRecorded=TaskFunction(TEXT("WasCompleted"));
  if(!bUseNativeInteraction)
   if(auto Viewport=GetWorld()->GetGameViewport()) {
    Prompt=SNew(SVerticalBox).Visibility(EVisibility::Collapsed)
     +SVerticalBox::Slot().FillHeight(1)[SNew(SSpacer)]
     +SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0,0,0,64)
-    [SNew(STextBlock).Text(FText::FromString(TEXT("按 E 翻閱日記"))).Font(FCoreStyle::GetDefaultFontStyle("Regular",22)).ColorAndOpacity(FLinearColor::White)];
+    [SNew(SHorizontalBox)
+     +SHorizontalBox::Slot().AutoWidth()
+     [SNew(SBox).WidthOverride(44).HeightOverride(44)
+      [SNew(SBorder).BorderImage(&JiwuKeyUI::Outline()).Padding(0).HAlign(HAlign_Center).VAlign(VAlign_Center)
+       [SNew(STextBlock).Text(FText::FromString(TEXT("E"))).Font(JiwuKeyUI::Regular(21)).ColorAndOpacity(FLinearColor::White)]]]
+     +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(10,0,0,0)
+     [SNew(STextBlock).Text(FText::FromString(TEXT("翻閱日記"))).Font(JiwuKeyUI::Regular(22)).ColorAndOpacity(FLinearColor::White)]];
    Viewport->AddViewportWidgetContent(Prompt.ToSharedRef(),80);
   }
 }

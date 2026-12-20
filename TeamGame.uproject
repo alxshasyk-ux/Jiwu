@@ -6,7 +6,7 @@
 	"Plugins": [
 		{
 			"Name": "Fab",
-			"Enabled": false
+			"Enabled": true
 		},
 		{
 			"Name": "EnhancedInput",

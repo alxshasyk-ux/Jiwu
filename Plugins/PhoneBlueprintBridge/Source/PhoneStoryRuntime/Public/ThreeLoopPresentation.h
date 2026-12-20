@@ -12,6 +12,7 @@ class PHONESTORYRUNTIME_API AThreeLoopPresentation : public AActor {
 public:
  AThreeLoopPresentation();
  virtual void BeginPlay() override;
+ virtual void EndPlay(const EEndPlayReason::Type Reason) override;
  virtual void Tick(float DeltaSeconds) override;
  UPROPERTY(EditAnywhere,Category="Rounds") TObjectPtr<AActor> LoopManager;
  UPROPERTY(EditAnywhere,Category="Rounds") TObjectPtr<AActor> PaperMan;
@@ -28,6 +29,34 @@ public:
  UPROPERTY(BlueprintReadOnly,Category="Head") float HeadYaw=0;
  UPROPERTY(BlueprintReadOnly,Category="Head") float HeadPitch=0;
 private:
+ UPROPERTY() TObjectPtr<class UMaterialInterface> TelevisionMaterial;
+ UPROPERTY(Transient) TObjectPtr<class UMediaPlayer> TelevisionPlayer;
+ UPROPERTY(Transient) TObjectPtr<class UMediaTexture> TelevisionTexture;
+ UPROPERTY(Transient) TObjectPtr<class UMediaSoundComponent> TelevisionAudio;
+ UPROPERTY(Transient) TObjectPtr<UMaterialInterface> OriginalScreen;
+ TWeakObjectPtr<UStaticMeshComponent> Television;
+ bool bTelevisionTriggered = false;
+ void UpdateTelevision();
+ UFUNCTION() void PlayTelevisionStatic();
+ void StopTelevision();
+ TWeakObjectPtr<AActor> HallEncounter;
+ TWeakObjectPtr<AActor> HallEntranceLight;
+ TWeakObjectPtr<APlayerController> ScareController;
+ TWeakObjectPtr<USceneComponent> ScareFillLight;
+ void UpdateHallScare();
+ void UpdateWraith(AActor* Encounter);
+ UPROPERTY() TObjectPtr<UStaticMesh> WraithMesh;
+ UPROPERTY() TObjectPtr<UMaterialInterface> WraithArmMaterial;
+ UPROPERTY(Transient) TObjectPtr<class UMaterialInstanceDynamic> WraithPose;
+ UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Wraith;
+ UPROPERTY(Transient) TObjectPtr<class UPointLightComponent> WraithFlash;
+ TWeakObjectPtr<UStaticMeshComponent> OriginalWraith;
+ FVector WraithStart = FVector::ZeroVector;
+ double ImpactTime = -1.0;
+ FQuat ScareLookStart = FQuat::Identity;
+ FQuat ScareLookTarget = FQuat::Identity;
+ double ScareLookStartedAt = 0.0;
+ void ReleaseHallScare();
  int32 LastLoop=INDEX_NONE;
  UPROPERTY() TObjectPtr<UStaticMeshComponent> Head;
  UPROPERTY() TObjectPtr<USceneComponent> Body;
