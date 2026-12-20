@@ -2,6 +2,7 @@
 #include "GameFramework/PawnMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "Components/BoxComponent.h"
+#include "Components/AudioComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/TimelineComponent.h"
 #include "Components/LightComponent.h"
@@ -45,6 +46,8 @@ AThreeLoopPresentation::AThreeLoopPresentation(){
  BedroomSlamSound = DoorImpact.Object;
  static ConstructorHelpers::FObjectFinder<USoundWave> Knock(TEXT("/Game/Gameplay/Doors/Audio/S_BedroomDoor_Knock.S_BedroomDoor_Knock"));
  BedroomKnockSound = Knock.Object;
+ static ConstructorHelpers::FObjectFinder<USoundWave> HeadRattle(TEXT("/Game/Gameplay/PaperFigures/Audio/S_PaperHead_Rattle.S_PaperHead_Rattle"));
+ HeadTurnSound = HeadRattle.Object;
  PrimaryActorTick.bCanEverTick=true;PrimaryActorTick.TickGroup=TG_PostPhysics;
  SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Root")));
  BedroomPassTrigger=CreateDefaultSubobject<UBoxComponent>(TEXT("BedroomPassTrigger"));
@@ -66,6 +69,7 @@ void AThreeLoopPresentation::BeginPlay(){
   HeadPivot->SetWorldLocationAndRotation(Neck,Body->GetComponentQuat());
   Head->AttachToComponent(HeadPivot,FAttachmentTransformRules::KeepWorldTransform);
  }
+<<<<<<< Updated upstream
  // Recover the level reference after team map merges replace actor instances.
  if (!IsValid(BedroomDoor))
  {
@@ -77,6 +81,22 @@ void AThreeLoopPresentation::BeginPlay(){
    const double Distance = FVector::DistSquared(It->GetActorLocation(),Anchor);
    if (Distance<Best) { Best=Distance; BedroomDoor=*It; }
   }
+=======
+ if (HeadPivot && HeadTurnSound)
+ {
+  HeadTurnAudio = NewObject<UAudioComponent>(this, TEXT("PaperHeadTurnAudio"));
+  HeadTurnAudio->bAutoActivate = false;
+  HeadTurnAudio->bAutoDestroy = false;
+  HeadTurnAudio->SetupAttachment(HeadPivot);
+  HeadTurnAudio->SetSound(HeadTurnSound);
+  FSoundAttenuationSettings Attenuation;
+  Attenuation.bAttenuate = true;
+  Attenuation.bSpatialize = true;
+  Attenuation.AttenuationShapeExtents = FVector(150.f);
+  Attenuation.FalloffDistance = 1050.f;
+  HeadTurnAudio->AdjustAttenuation(Attenuation);
+  HeadTurnAudio->RegisterComponent();
+>>>>>>> Stashed changes
  }
  if(BedroomDoor){
   BedroomLeaf = FindScene(BedroomDoor, TEXT("DoorMesh"));
@@ -90,6 +110,7 @@ void AThreeLoopPresentation::BeginPlay(){
  for(auto A:FuneralActors)if(A){HideTree(A,true);A->SetActorEnableCollision(false);}
 }
 void AThreeLoopPresentation::ApplyRound(int32 Loop){
+ if (HeadTurnAudio) HeadTurnAudio->Stop();
  StopTelevision();
  bTelevisionTriggered = false;
  Television.Reset();
@@ -152,6 +173,7 @@ void AThreeLoopPresentation::EndPlay(const EEndPlayReason::Type Reason)
 {
  StopTelevision();
  ReleaseHallScare();
+ if (HeadTurnAudio) HeadTurnAudio->Stop();
  Super::EndPlay(Reason);
 }
 
@@ -460,7 +482,9 @@ void AThreeLoopPresentation::Tick(float Dt){
  const bool Incense=Loop==2&&!ReadFlag(Basin,TEXT("Having_Incense"))&&!ReadFlag(Basin,TEXT("bIncenseCompleted"));
  for(auto Name:{TEXT("StaticMesh1"),TEXT("StaticMesh2")})if(auto C=FindScene(PaperMan,Name))C->SetVisibility(Incense,false);
  if(auto C=FindScene(PaperMan,TEXT("StaticMesh")))C->SetVisibility(false,false);
+ bool bHeadTurning = false;
  if(HeadPivot&&Body){
+  const float PreviousYaw = HeadYaw, PreviousPitch = HeadPitch;
   float Yaw=0,Pitch=0;
   if(Loop==3)if(auto Cam=UGameplayStatics::GetPlayerCameraManager(this,0)){
    const FVector Delta=Cam->GetCameraLocation()-HeadPivot->GetComponentLocation();
@@ -474,6 +498,15 @@ void AThreeLoopPresentation::Tick(float Dt){
   const FQuat Y(FVector::UpVector,FMath::DegreesToRadians(HeadYaw));
   const FQuat X(FVector::CrossProduct(HeadForwardAxis,FVector::UpVector).GetSafeNormal(),FMath::DegreesToRadians(HeadPitch));
   HeadPivot->SetRelativeRotation(Y*X);
+  // Measure actual angular speed: a held gaze must be silent. A small
+  // threshold suppresses the asymptotic interpolation tail and camera jitter.
+  const float AngularStep = FMath::Sqrt(FMath::Square(HeadYaw - PreviousYaw) + FMath::Square(HeadPitch - PreviousPitch));
+  bHeadTurning = Loop == 3 && Dt > SMALL_NUMBER && AngularStep / Dt > 0.5f;
+ }
+ if (HeadTurnAudio)
+ {
+  if (bHeadTurning && !HeadTurnAudio->IsPlaying()) HeadTurnAudio->Play();
+  else if (!bHeadTurning && HeadTurnAudio->IsPlaying()) HeadTurnAudio->Stop();
  }
  if(Loop==3&&BedroomDoor){
   Flag(BedroomDoor,TEXT("bLocked"),true);Flag(BedroomDoor,TEXT("bAutoCloseWhenUnseen"),false);
