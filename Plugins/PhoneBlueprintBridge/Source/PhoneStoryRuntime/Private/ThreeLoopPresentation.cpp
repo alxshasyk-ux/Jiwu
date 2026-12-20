@@ -66,6 +66,18 @@ void AThreeLoopPresentation::BeginPlay(){
   HeadPivot->SetWorldLocationAndRotation(Neck,Body->GetComponentQuat());
   Head->AttachToComponent(HeadPivot,FAttachmentTransformRules::KeepWorldTransform);
  }
+ // Recover the level reference after team map merges replace actor instances.
+ if (!IsValid(BedroomDoor))
+ {
+  double Best = UE_DOUBLE_BIG_NUMBER;
+  const FVector Anchor = BedroomPassTrigger->GetComponentLocation();
+  for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+  {
+   if (It->GetClass()->GetFName()!=TEXT("BP_DoorBase_C")) continue;
+   const double Distance = FVector::DistSquared(It->GetActorLocation(),Anchor);
+   if (Distance<Best) { Best=Distance; BedroomDoor=*It; }
+  }
+ }
  if(BedroomDoor){
   BedroomLeaf = FindScene(BedroomDoor, TEXT("DoorMesh"));
   if (BedroomLeaf) BedroomClosedRotation = BedroomLeaf->GetRelativeRotation();
