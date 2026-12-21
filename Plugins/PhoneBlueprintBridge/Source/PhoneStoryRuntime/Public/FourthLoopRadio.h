@@ -33,10 +33,8 @@ private:
  UPROPERTY() TObjectPtr<UAudioComponent> Audio;
  UPROPERTY() TObjectPtr<UUserWidget> Caption;
  UPROPERTY() TObjectPtr<UTextBlock> Text;
- TMap<TWeakObjectPtr<UObject>,float> TVVolumes;
  int32 PreviousLoop=-1;
  int32 Loop() const;
  bool Looking() const;
  void Stop();
- void DuckTV(bool Duck);
 };

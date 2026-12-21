@@ -1,4 +1,5 @@
 #include "ThreeLoopPresentation.h"
+#include "FourthLoopRadio.h"
 #include "GameFramework/PawnMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "Components/BoxComponent.h"
@@ -116,11 +117,15 @@ void AThreeLoopPresentation::ApplyRound(int32 Loop){
  StopTelevision();
  bTelevisionTriggered = false;
  Television.Reset();
+ RoomRadio.Reset();
+ bTelevisionDucked = false;
  ReleaseHallScare();
  if (Loop == 4)
  {
   for (TActorIterator<AActor> It(GetWorld()); It; ++It)
   {
+   if (auto* Radio = Cast<AFourthLoopRadio>(*It); Radio && Radio->LoopManager == LoopManager)
+    RoomRadio = Radio;
    if (It->GetClass()->GetFName() == TEXT("BP_TestHallLightTrigger_C")) HallEncounter = *It;
    if (It->ActorHasTag(TEXT("TestHallLight1"))) HallEntranceLight = *It;
    if (auto* Actor = Cast<AStaticMeshActor>(*It))
@@ -504,6 +509,13 @@ void AThreeLoopPresentation::Tick(float Dt){
  {
   UpdateHallScare();
   UpdateTelevision();
+  // News and static share one sound component. Only retarget its fader on a radio state change.
+  const bool bRadioPlaying = RoomRadio.IsValid() && RoomRadio->bPlaying;
+  if (TelevisionAudio && bRadioPlaying != bTelevisionDucked)
+  {
+   bTelevisionDucked = bRadioPlaying;
+   TelevisionAudio->AdjustVolume(bRadioPlaying ? 0.25f : 0.65f, bRadioPlaying ? TVVolumeDuringRadio : 1.f);
+  }
   if (BedroomDoor && BedroomLeaf && !FourthBedroomSlamDone)
   {
    Flag(BedroomDoor,TEXT("bAutoCloseWhenUnseen"),false);

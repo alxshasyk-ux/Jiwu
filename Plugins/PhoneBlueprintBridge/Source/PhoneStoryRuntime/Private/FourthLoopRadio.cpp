@@ -48,30 +48,17 @@ bool AFourthLoopRadio::Looking() const {
  FHitResult Hit;FCollisionQueryParams Q;Q.AddIgnoredActor(PC->GetPawn());Q.AddIgnoredActor(this);
  return GetWorld()->LineTraceSingleByChannel(Hit,V,V+R.Vector()*210,ECC_Visibility,Q)&&Hit.GetActor()==RadioActor;
 }
-void AFourthLoopRadio::DuckTV(bool Duck){
- if(!Duck){
-  for(auto& Pair:TVVolumes)if(auto O=Pair.Key.Get())if(auto P=FindFProperty<FFloatProperty>(O->GetClass(),TEXT("VolumeMultiplier")))P->SetPropertyValue_InContainer(O,Pair.Value);
-  TVVolumes.Empty();return;
- }
- TArray<AActor*> Actors;UGameplayStatics::GetAllActorsOfClass(this,AActor::StaticClass(),Actors);
- for(auto A:Actors){TInlineComponentArray<UActorComponent*> Comps(A);
-  for(auto C:Comps)if(C->GetClass()->GetName().Contains(TEXT("MediaSound")))
-   if(auto P=FindFProperty<FFloatProperty>(C->GetClass(),TEXT("VolumeMultiplier"))){
-    TVVolumes.Add(C,P->GetPropertyValue_InContainer(C));P->SetPropertyValue_InContainer(C,TVVolumes[C]*.25f);
-   }
- }
-}
 bool AFourthLoopRadio::StartRadio(){
  if(Loop()!=4||bConsumed||!Broadcast||!RadioActor)return false;
  bConsumed=true;bPlaying=true;bCompleted=false;Elapsed=0;
  FSoundAttenuationSettings Settings;Settings.bAttenuate=true;Settings.bSpatialize=true;Settings.AttenuationShapeExtents=FVector(140);Settings.FalloffDistance=650;
  Audio=UGameplayStatics::SpawnSoundAttached(Broadcast,RadioActor->GetRootComponent(),NAME_None,FVector::ZeroVector,EAttachLocation::KeepRelativeOffset,true,1,1,0,nullptr,nullptr,false);
  if(!Audio){bPlaying=false;return false;}
- Audio->AdjustAttenuation(Settings);DuckTV(true);return true;
+ Audio->AdjustAttenuation(Settings);return true;
 }
 void AFourthLoopRadio::Stop(){
  if(Audio){Audio->Stop();Audio->DestroyComponent();Audio=nullptr;}
- bPlaying=false;DuckTV(false);if(Text)Text->SetText(FText::GetEmpty());
+ bPlaying=false;if(Text)Text->SetText(FText::GetEmpty());
 }
 void AFourthLoopRadio::Tick(float Delta){
  Super::Tick(Delta);

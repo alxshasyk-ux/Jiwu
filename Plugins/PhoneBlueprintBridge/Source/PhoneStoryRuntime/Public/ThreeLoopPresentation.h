@@ -21,6 +21,9 @@ public:
  UPROPERTY(EditAnywhere,Category="Rounds") TArray<TObjectPtr<AActor>> FuneralActors;
  UPROPERTY(VisibleAnywhere,BlueprintReadOnly,Category="Rounds") TObjectPtr<UBoxComponent> BedroomPassTrigger;
  UPROPERTY(EditAnywhere,Category="Rounds") FName CrackTimelineName=TEXT("Timeline");
+ // Linear TV gain during the room broadcast. A zero fader would stop media playback.
+ UPROPERTY(EditAnywhere,Category="Television",meta=(ClampMin="0.01",ClampMax="1.0"))
+ float TVVolumeDuringRadio = 0.2f;
  UPROPERTY(EditAnywhere,Category="Head") FVector HeadForwardAxis=FVector(0,1,0);
  UPROPERTY(EditAnywhere,Category="Head") FTransform HeadBodyOffset;
  UPROPERTY(EditAnywhere,Category="Head") float HeadTurnSpeed=2.5f;
@@ -50,6 +53,8 @@ private:
  UPROPERTY(Transient) TObjectPtr<class UMediaSoundComponent> TelevisionAudio;
  UPROPERTY(Transient) TObjectPtr<UMaterialInterface> OriginalScreen;
  TWeakObjectPtr<UStaticMeshComponent> Television;
+ TWeakObjectPtr<class AFourthLoopRadio> RoomRadio;
+ bool bTelevisionDucked = false;
  bool bTelevisionTriggered = false;
  void UpdateTelevision();
  UFUNCTION() void PlayTelevisionStatic();
