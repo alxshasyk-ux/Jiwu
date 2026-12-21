@@ -25,6 +25,7 @@
 #include "Sound/SoundWave.h"
 #include "UObject/ConstructorHelpers.h"
 namespace {
+const FVector GhostFaceCenter(0.0, 19.5, 100.0);
 constexpr float BedroomHalfOpenYaw = 25.f;
 constexpr float BedroomSlamSeconds = 0.11f;
 constexpr float BedroomApproachRadius = 250.f;
@@ -38,9 +39,9 @@ AThreeLoopPresentation::AThreeLoopPresentation(){
  BroomSound = Drop.Object;
  static ConstructorHelpers::FObjectFinder<USoundWave> Kick(TEXT("/Game/Gameplay/Coffin/S_CoffinDoubleKick02.S_CoffinDoubleKick02"));
  CoffinKick = Kick.Object;
- static ConstructorHelpers::FObjectFinder<UStaticMesh> GhostModel(TEXT("/Game/Ghost/Ghost01.Ghost01"));
+ static ConstructorHelpers::FObjectFinder<UStaticMesh> GhostModel(TEXT("/Game/Ghost/Ghost02.Ghost02"));
  WraithMesh = GhostModel.Object;
- static ConstructorHelpers::FObjectFinder<UMaterialInterface> Arms(TEXT("/Game/Ghost/MI_Ghost01_Arms.MI_Ghost01_Arms"));
+ static ConstructorHelpers::FObjectFinder<UMaterialInterface> Arms(TEXT("/Game/Ghost/MI_Ghost02_Arms.MI_Ghost02_Arms"));
  WraithArmMaterial = Arms.Object;
  static ConstructorHelpers::FObjectFinder<UMaterialInterface> ScreenMaterial(TEXT("/Game/Gameplay/BedroomTV/M_BedroomTV.M_BedroomTV"));
  TelevisionMaterial = ScreenMaterial.Object;
@@ -254,6 +255,7 @@ void AThreeLoopPresentation::UpdateWraith(AActor* Encounter)
   OriginalWraith->SetVisibility(false);
   Wraith = NewObject<UStaticMeshComponent>(this);
   Wraith->SetStaticMesh(WraithMesh);
+  Wraith->SetForcedLodModel(1);
   if (WraithArmMaterial)
    WraithPose = Wraith->CreateDynamicMaterialInstance(0, WraithArmMaterial);
   Wraith->SetCollisionEnabled(ECollisionEnabled::NoCollision);
@@ -286,22 +288,29 @@ void AThreeLoopPresentation::UpdateWraith(AActor* Encounter)
  const double Lunge = FMath::Square(Alpha);
  if (Alpha > 0.02 && Wraith->GetMaterial(0) != WraithMesh->GetMaterial(0))
   Wraith->SetMaterial(0, WraithMesh->GetMaterial(0));
- const FQuat Facing = FRotator(0, (Eye - WraithStart).Rotation().Yaw - 90, 0).Quaternion();
- // Ghost01 faces local +Y. Lift the bowed head around the center of the face.
- const FQuat CloseRotation = View * FRotator(0, 0, -4).Quaternion() * FRotator(0, 90, -19).Quaternion();
- const FVector Face(0.8, 10, 96);
+ const FQuat Facing = FRotator(0, (Eye - WraithStart).Rotation().Yaw - 90, -2).Quaternion();
+ // Lift the bowed head around the center of the face.
+ const FQuat CloseRotation = View * FRotator(0, 0, -7).Quaternion() * FRotator(0, 90, -32).Quaternion();
+ const FVector& Face = GhostFaceCenter;
  if (WraithPose)
   WraithPose->SetScalarParameterValue(TEXT("ArmSeconds"), FMath::Clamp(Now - ScareLookStartedAt - 2.0, 0.0, 2.6));
  const FVector StartFace = WraithStart + Facing.RotateVector(Face * 1.6);
- const FVector Target = Eye + View.GetForwardVector() * 24.0;
+ const FVector Target = Eye + View.GetForwardVector() * 34.0 + View.GetUpVector() * 10.0;
  const FQuat Rotation = FQuat::Slerp(Facing, CloseRotation, Lunge);
  const double Scale = 1.6 + 0.65 * Lunge;
- const FVector Center = FMath::Lerp(StartFace, Target, Alpha);
+ // Drift to one side, then snap back onto the camera axis at impact.
+ const double Rush = Alpha * (0.75 + 0.25 * Alpha);
+ const double SideOffset = 7.0 * FMath::Sin(UE_DOUBLE_PI * Rush);
+ const FVector Center = FMath::Lerp(StartFace, Target, Rush) + View.GetRightVector() * SideOffset;
  Wraith->SetWorldTransform(FTransform(Rotation, Center - Rotation.RotateVector(Face * Scale), FVector(Scale)));
- Wraith->SetVisibility(true);
- WraithFlash->SetWorldLocation(Center + Rotation.RotateVector(FVector(-14, 22, 6)));
- WraithFlash->SetIntensity(bImpact ? 65.f : 22.f + 30.f * Lunge);
- WraithFlash->SetVisibility(true);
+ const double RevealTime = Now - ScareLookStartedAt - 2.0;
+ const bool Blink = !bImpact && Alpha < 0.02 &&
+  ((RevealTime >= 1.47 && RevealTime < 1.64) ||
+   (RevealTime >= 2.18 && RevealTime < 2.35));
+ Wraith->SetVisibility(!Blink);
+ WraithFlash->SetWorldLocation(Center + Rotation.RotateVector(FVector(-14, 22, 6 - 15 * Lunge)));
+ WraithFlash->SetIntensity(22.f + 30.f * Lunge);
+ WraithFlash->SetVisibility(!Blink);
 }
 
 void AThreeLoopPresentation::UpdateHallScare()
@@ -352,7 +361,7 @@ void AThreeLoopPresentation::UpdateHallScare()
    FVector Eye;
    FRotator View;
    Pawn->GetActorEyesViewPoint(Eye, View);
-   const FVector Face = Ghost->GetActorLocation() + FVector(0, 0, 96.f * 1.6f);
+   const FVector Face = Ghost->GetActorLocation() + FVector(0, 0, GhostFaceCenter.Z * 1.6);
    const FQuat LookAt = (Face - Eye).Rotation().Quaternion();
    FRotator Framing = LookAt.Rotator();
    Framing.Pitch -= 5.f;
