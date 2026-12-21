@@ -13,30 +13,37 @@
 #include "Kismet/GameplayStatics.h"
 #include "UObject/ConstructorHelpers.h"
 
+#include "UObject/UnrealType.h"
+
+bool UJiwuPromptRules::ShouldShowInteractPrompt(AActor* Target)
+{
+ if (!IsValid(Target) || Target->IsHidden() || !Target->GetActorEnableCollision() ||
+     !Target->ActorHasTag(TEXT("ShowInteractPrompt"))) return false;
+ if (auto* Box = Target->FindComponentByTag<UPrimitiveComponent>(TEXT("JiwuDiaryPickup")))
+  if (!Box->IsQueryCollisionEnabled()) return false;
+
+ const UClass* Type = Target->GetClass();
+ const FName Name = Type->GetFName();
+ auto Flag = [Target, Type](FName Key)
+ {
+  const auto* Prop = FindFProperty<FBoolProperty>(Type, Key);
+  return Prop && Prop->GetPropertyValue_InContainer(Target);
+ };
+ if (Name == TEXT("BP_Switch_C")) return Flag(TEXT("flag"));
+ if (Name == TEXT("Door_C")) return !Flag(TEXT("isOpen")) && !Flag(TEXT("bLocked"));
+ if (Name == TEXT("BP_PaperMan_C") || Name == TEXT("BP_Basin_C"))
+ {
+  const auto* Loop = FindFProperty<FIntProperty>(Type, TEXT("CurrentLoop"));
+  return Loop && Loop->GetPropertyValue_InContainer(Target) == 2 &&
+         !Target->ActorHasTag(TEXT("ThirdLoopFuneral")) && !Flag(TEXT("bIncenseCompleted"));
+ }
+ return true;
+}
+
 namespace
 {
  constexpr double MarkerRange = 150.0; // Unreal centimetres
  constexpr float MarkerSize = 40.f;
-
- bool IsInteractionTarget(AActor* Actor)
- {
-  if (!IsValid(Actor) || Actor->IsHidden() || !Actor->GetActorEnableCollision()) return false;
-  if (Actor->ActorHasTag(TEXT("JiwuDeskPickup"))) return true;
-  if (auto* DiaryBox = Actor->FindComponentByTag<UPrimitiveComponent>(TEXT("JiwuDiaryPickup")))
-   return DiaryBox->IsQueryCollisionEnabled();
-  if (Actor->ActorHasTag(TEXT("ShowInteractPrompt"))) return true;
-  for (auto* Class = Actor->GetClass(); Class; Class = Class->GetSuperClass())
-  {
-   for (const FImplementedInterface& Interface : Class->Interfaces)
-   {
-    if (!Interface.Class) continue;
-    const FName Name = Interface.Class->GetFName();
-    if (Name == TEXT("BPI_Interface_C") || Name == TEXT("BPI_Inspection_C") ||
-        Name == TEXT("BPI_DoorInteraction_C") || Name == TEXT("BI_Interaction_C")) return true;
-   }
-  }
-  return false;
- }
 
  // Choose by local geometry, so turning a mesh cannot change its priority.
  // The door frame and the leaf can belong to the same actor.
@@ -99,7 +106,7 @@ void UInteractionMarkers::Scan(APawn* Pawn)
  for (const FOverlapResult& Hit : Hits)
  {
   AActor* Actor = Hit.GetActor();
-  if (IsInteractionTarget(Actor)) Nearby.AddUnique(Actor);
+  if (UJiwuPromptRules::ShouldShowInteractPrompt(Actor)) Nearby.AddUnique(Actor);
  }
 }
 
@@ -140,7 +147,7 @@ void UInteractionMarkers::Tick(float DeltaTime)
  for (const auto& Entry : Nearby)
  {
   AActor* Actor = Entry.Get();
-  if (!IsInteractionTarget(Actor)) continue;
+  if (!UJiwuPromptRules::ShouldShowInteractPrompt(Actor)) continue;
   FBox Bounds(ForceInit);
   FVector Target;
   if (!MarkerGeometry(Actor, Bounds, Target) ||

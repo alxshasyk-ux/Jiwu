@@ -1,0 +1,24 @@
+{
+  "BuildId": "61469031",
+  "Modules": {
+    "AdvancedInsectsSystem": {
+      "Classes": [
+        "InsectsAvoidVolume",
+        "InsectsSystemActor"
+      ],
+      "Structs": [
+        "InsectData",
+        "InsectParameters",
+        "InsectsArrays",
+        "InsectsAudio",
+        "InsectsDamageDealActor",
+        "InsectsInteractActor"
+      ],
+      "Enums": [
+        "EPriorityOfThread"
+      ],
+      "Delegates": [],
+      "ScriptNames": {}
+    }
+  }
+}

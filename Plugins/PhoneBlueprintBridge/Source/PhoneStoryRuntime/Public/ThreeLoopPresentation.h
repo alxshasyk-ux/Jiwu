@@ -29,6 +29,8 @@ public:
  UPROPERTY(BlueprintReadOnly,Category="Head") float HeadYaw=0;
  UPROPERTY(BlueprintReadOnly,Category="Head") float HeadPitch=0;
 private:
+ UPROPERTY() TObjectPtr<class USoundWave> HeadTurnSound;
+ UPROPERTY(Transient) TObjectPtr<class UAudioComponent> HeadTurnAudio;
  UPROPERTY() TObjectPtr<class USoundWave> BroomSound;
  TWeakObjectPtr<UStaticMeshComponent> Broom;
  FTransform BroomRest;

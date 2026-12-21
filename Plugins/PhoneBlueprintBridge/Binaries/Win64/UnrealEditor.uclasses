@@ -1,0 +1,28 @@
+{
+  "BuildId": "61469031",
+  "Modules": {
+    "PhoneStoryRuntime": {
+      "Classes": [
+        "DiaryInspection",
+        "DiaryReader",
+        "FourthLoopRadio",
+        "FourthRadioCaption",
+        "InteractionMarkers",
+        "JiwuBlinkSubsystem",
+        "JiwuPromptRules",
+        "LoopDoorRoute",
+        "MenuMovieSubsystem",
+        "PaperHeadLookComponent",
+        "PromptLayoutSubsystem",
+        "SecondLoopFlow",
+        "ThreeLoopPresentation"
+      ],
+      "Structs": [
+        "DiaryPageWidgets"
+      ],
+      "Enums": [],
+      "Delegates": [],
+      "ScriptNames": {}
+    }
+  }
+}

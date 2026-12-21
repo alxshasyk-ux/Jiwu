@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Subsystems/WorldSubsystem.h"
+#include "Kismet/BlueprintFunctionLibrary.h"
 #include "InteractionMarkers.generated.h"
 
 class UCanvasPanel;
@@ -25,4 +26,13 @@ private:
  TArray<TWeakObjectPtr<AActor>> Nearby;
  float UntilScan = 0.f;
  void Scan(APawn* Pawn);
+};
+
+UCLASS()
+class UJiwuPromptRules : public UBlueprintFunctionLibrary
+{
+ GENERATED_BODY()
+public:
+ UFUNCTION(BlueprintPure, Category="Interaction")
+ static bool ShouldShowInteractPrompt(AActor* Target);
 };
