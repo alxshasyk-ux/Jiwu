@@ -36,6 +36,12 @@ private:
  EComponentMobility::Type BroomMobility = EComponentMobility::Static;
  float BroomTime = -1.f;
  void UpdateBroom(int32 Loop, float Dt);
+ UPROPERTY() TObjectPtr<class USoundWave> CoffinKick;
+ TWeakObjectPtr<UStaticMeshComponent> CoffinLid;
+ FTransform LidRest;
+ EComponentMobility::Type LidMobility = EComponentMobility::Static;
+ float KickTime = -1.f;
+ void UpdateCoffinKick(int32 Loop, float Dt);
  UPROPERTY() TObjectPtr<class UMaterialInterface> TelevisionMaterial;
  UPROPERTY(Transient) TObjectPtr<class UMediaPlayer> TelevisionPlayer;
  UPROPERTY(Transient) TObjectPtr<class UMediaTexture> TelevisionTexture;

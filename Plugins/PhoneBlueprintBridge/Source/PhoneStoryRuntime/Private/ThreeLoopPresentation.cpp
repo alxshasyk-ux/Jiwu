@@ -35,6 +35,8 @@ void HideTree(AActor* A,bool Hide){if(!A)return;A->SetActorHiddenInGame(Hide);TA
 AThreeLoopPresentation::AThreeLoopPresentation(){
  static ConstructorHelpers::FObjectFinder<USoundWave> Drop(TEXT("/Game/Gameplay/Broom/S_BroomFall.S_BroomFall"));
  BroomSound = Drop.Object;
+ static ConstructorHelpers::FObjectFinder<USoundWave> Kick(TEXT("/Game/Gameplay/Coffin/S_CoffinDoubleKick02.S_CoffinDoubleKick02"));
+ CoffinKick = Kick.Object;
  static ConstructorHelpers::FObjectFinder<UStaticMesh> GhostModel(TEXT("/Game/Ghost/Ghost01.Ghost01"));
  WraithMesh = GhostModel.Object;
  static ConstructorHelpers::FObjectFinder<UMaterialInterface> Arms(TEXT("/Game/Ghost/MI_Ghost01_Arms.MI_Ghost01_Arms"));
@@ -348,6 +350,57 @@ void AThreeLoopPresentation::UpdateHallScare()
  UpdateWraith(Encounter);
 }
 
+void AThreeLoopPresentation::UpdateCoffinKick(int32 Loop, float Dt)
+{
+ if (Loop != 3 || KickTime >= 1.12f)
+ {
+  if (CoffinLid.IsValid() && KickTime >= 0.f)
+  {
+   CoffinLid->SetWorldTransform(LidRest);
+   CoffinLid->SetMobility(LidMobility);
+  }
+  CoffinLid.Reset();
+  KickTime = Loop == 3 ? 1.12f : -1.f;
+  return;
+ }
+ if (!CoffinLid.IsValid())
+ {
+  for (TActorIterator<AStaticMeshActor> It(GetWorld()); It; ++It)
+  {
+   auto* Mesh = It->GetStaticMeshComponent();
+   if (It->ActorHasTag(TEXT("ThirdLoopFuneral")) && Mesh && Mesh->GetStaticMesh() &&
+       Mesh->GetStaticMesh()->GetFName()==TEXT("SM_Coffin_B"))
+   {
+    CoffinLid = Mesh;
+    break;
+   }
+  }
+ }
+ auto* Lid = CoffinLid.Get();
+ if (!Lid) return;
+ if (KickTime < 0.f)
+ {
+  auto* Player = UGameplayStatics::GetPlayerPawn(this,0);
+  if (!Player || Lid->GetOwner()->IsHidden() || !Lid->IsVisible() ||
+      Lid->Bounds.GetBox().ComputeSquaredDistanceToPoint(Player->GetActorLocation()) > 180.*180.) return;
+  LidRest = Lid->GetComponentTransform();
+  LidMobility = Lid->Mobility;
+  Lid->SetMobility(EComponentMobility::Movable);
+  KickTime = 0.f;
+  if (CoffinKick) UGameplayStatics::PlaySoundAtLocation(this,CoffinKick,LidRest.GetLocation(),6.f);
+ }
+ else KickTime += Dt;
+ // The recording has 160 ms of lead-in and a second impact 200 ms later.
+ const bool Second = KickTime >= .36f;
+ const float T = KickTime - (Second ? .36f : .16f);
+ if (T < 0.f) return;
+ const float Strength = (Second ? 1.25f : 1.f)*FMath::Exp(-11.f*T);
+ const float Lift = Strength*FMath::Abs(FMath::Sin(32.f*T));
+ const float Rattle = Strength*FMath::Sin(74.f*T);
+ const FQuat Rock(FVector::RightVector, (Second ? -.028f : .028f)*Lift);
+ Lid->SetWorldLocationAndRotation(LidRest.GetLocation()+LidRest.TransformVectorNoScale(FVector(1.4f*Rattle,0,5.8f*Lift)),LidRest.GetRotation()*Rock);
+}
+
 void AThreeLoopPresentation::UpdateBroom(int32 Loop, float Dt)
 {
  if (Loop != 2)
@@ -416,6 +469,7 @@ void AThreeLoopPresentation::Tick(float Dt){
   if (LastLoop == 3 && BedroomLeaf) BedroomLeaf->SetRelativeRotation(BedroomClosedRotation);
   LastLoop=Loop;ApplyRound(Loop);
  }
+ if (Loop==3 || KickTime>=0.f || CoffinLid.IsValid()) UpdateCoffinKick(Loop,Dt);
  if (Loop == 4)
  {
   UpdateHallScare();
