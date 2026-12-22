@@ -1,5 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "Containers/Ticker.h"
 #include "GameFramework/Actor.h"
 #include "ThreeLoopPresentation.generated.h"
 class UBoxComponent;
@@ -59,6 +60,26 @@ private:
  void UpdateTelevision();
  UFUNCTION() void PlayTelevisionStatic();
  void StopTelevision();
+
+ // Loop 4 only. Gameplay clock until the cut, real-time media clock during the movie.
+ double DemoEndingAt = -1.0;
+ double DemoLastProgressAt = 0.0;
+ FTimespan DemoLastPosition = FTimespan::Zero();
+ bool bDemoFinished = false;
+ bool bDemoFallback = false;
+ bool bDemoPaused = false;
+ bool bDemoInputWasIgnored = false;
+ UPROPERTY(Transient) TObjectPtr<UMediaPlayer> DemoPlayer;
+ UPROPERTY(Transient) TObjectPtr<UMediaTexture> DemoTexture;
+ UPROPERTY(Transient) TObjectPtr<UMediaSoundComponent> DemoSound;
+ TSharedPtr<class SWidget> DemoOverlay;
+ TSharedPtr<struct FSlateBrush> DemoBrush;
+ FTSTicker::FDelegateHandle DemoTicker;
+ void BeginDemoEnding();
+ void ResetDemoEnding();
+ bool TickDemoEnding(float DeltaTime);
+ UFUNCTION() void OnDemoEndReached();
+
  TWeakObjectPtr<AActor> HallEncounter;
  TWeakObjectPtr<AActor> HallEntranceLight;
  TWeakObjectPtr<APlayerController> ScareController;

@@ -113,6 +113,7 @@ void AThreeLoopPresentation::BeginPlay(){
  for(auto A:FuneralActors)if(A){HideTree(A,true);A->SetActorEnableCollision(false);}
 }
 void AThreeLoopPresentation::ApplyRound(int32 Loop){
+ ResetDemoEnding();
  if (HeadTurnAudio) HeadTurnAudio->Stop();
  StopTelevision();
  bTelevisionTriggered = false;
@@ -178,6 +179,7 @@ void AThreeLoopPresentation::ReleaseHallScare()
 
 void AThreeLoopPresentation::EndPlay(const EEndPlayReason::Type Reason)
 {
+ ResetDemoEnding();
  StopTelevision();
  ReleaseHallScare();
  if (HeadTurnAudio) HeadTurnAudio->Stop();
@@ -507,6 +509,12 @@ void AThreeLoopPresentation::Tick(float Dt){
  if (Loop==3 || KickTime>=0.f || CoffinLid.IsValid()) UpdateCoffinKick(Loop,Dt);
  if (Loop == 4)
  {
+  if (DemoPlayer) return;
+  if (DemoEndingAt >= 0.0 && GetWorld()->GetTimeSeconds() >= DemoEndingAt)
+  {
+   BeginDemoEnding();
+   return;
+  }
   UpdateHallScare();
   UpdateTelevision();
   // News and static share one sound component. Only retarget its fader on a radio state change.
@@ -527,6 +535,8 @@ void AThreeLoopPresentation::Tick(float Dt){
     if (Local.Y < -110.f && Local.Y > -650.f && FMath::Abs(Local.X)<260.f && FMath::Abs(Local.Z)<180.f)
     {
      FourthBedroomSlam = true;
+     DemoEndingAt = GetWorld()->GetTimeSeconds() + 60.0;
+     UE_LOG(LogTemp, Display, TEXT("[Jiwu401] Room entered at %.3f, closing at %.3f"), GetWorld()->GetTimeSeconds(), DemoEndingAt);
      FourthBedroomOpenRotation = BedroomLeaf->GetRelativeRotation();
      SlamProgress = 0.f;
      TArray<UTimelineComponent*> Timelines;

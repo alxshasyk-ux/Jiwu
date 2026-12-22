@@ -26,6 +26,7 @@ public:
  UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Radio") TArray<float> SubtitleTimes;
  UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Radio") TArray<FString> SubtitleLines;
  UFUNCTION(BlueprintCallable,Category="Radio") bool StartRadio();
+ void Stop();
  virtual void BeginPlay() override;
  virtual void Tick(float Delta) override;
  virtual void EndPlay(const EEndPlayReason::Type Reason) override;
@@ -36,5 +37,4 @@ private:
  int32 PreviousLoop=-1;
  int32 Loop() const;
  bool Looking() const;
- void Stop();
 };
