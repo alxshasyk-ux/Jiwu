@@ -1,4 +1,6 @@
 #include "InteractionMarkers.h"
+#include "DiaryInspection.h"
+#include "EngineUtils.h"
 #include "Blueprint/GameViewportSubsystem.h"
 #include "Blueprint/WidgetLayoutLibrary.h"
 #include "Components/CanvasPanel.h"
@@ -20,7 +22,12 @@ bool UJiwuPromptRules::ShouldShowInteractPrompt(AActor* Target)
  if (!IsValid(Target) || Target->IsHidden() || !Target->GetActorEnableCollision() ||
      !Target->ActorHasTag(TEXT("ShowInteractPrompt"))) return false;
  if (auto* Box = Target->FindComponentByTag<UPrimitiveComponent>(TEXT("JiwuDiaryPickup")))
+ {
   if (!Box->IsQueryCollisionEnabled()) return false;
+  for(TActorIterator<ADiaryInspection> It(Target->GetWorld());It;++It)
+   if(It->DiaryActor==Target)return !It->ReaderOpen && It->IsWithinInteractionRange();
+  return false;
+ }
 
  const UClass* Type = Target->GetClass();
  const FName Name = Type->GetFName();

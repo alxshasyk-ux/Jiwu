@@ -1,4 +1,7 @@
 #include "DiaryInspection.h"
+#include "Framework/Application/IInputProcessor.h"
+#include "Framework/Application/SlateApplication.h"
+#include "UObject/ConstructorHelpers.h"
 #include "JiwuKeyUI.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
@@ -70,6 +73,44 @@ FButtonStyle MakeButtonStyle() {
  S.SetPressedPadding(FMargin(20,9,20,7));
  return S;
 }
+}
+
+// Only registered while a diary reader is on screen. This also consumes Escape
+// before the editor's PIE stop command and wheel events outside the page artwork.
+class FDiaryReaderInput final : public IInputProcessor {
+ TWeakObjectPtr<UDiaryReader> Reader;
+public:
+ explicit FDiaryReaderInput(UDiaryReader* InReader):Reader(InReader){}
+ virtual void Tick(float, FSlateApplication&, TSharedRef<ICursor>) override {}
+ virtual bool HandleKeyDownEvent(FSlateApplication&, const FKeyEvent& Event) override {
+  return Reader.IsValid() && Reader->Diary && Reader->Diary->ReaderOpen && Reader->HandleDiaryKey(Event);
+ }
+ virtual bool HandleMouseWheelOrGestureEvent(FSlateApplication&, const FPointerEvent& Event, const FPointerEvent*) override {
+  if(!Reader.IsValid() || !Reader->Diary || !Reader->Diary->ReaderOpen || FMath::IsNearlyZero(Event.GetWheelDelta()))return false;
+  if(Event.GetWheelDelta()<0)Reader->Diary->NextPage();else Reader->Diary->PreviousPage();
+  return true;
+ }
+};
+void UDiaryReader::NativeConstruct(){
+ Super::NativeConstruct();
+ if(!DiaryInput && FSlateApplication::IsInitialized()){
+  DiaryInput=MakeShared<FDiaryReaderInput>(this);
+  FSlateApplication::Get().RegisterInputPreProcessor(DiaryInput,0);
+ }
+}
+void UDiaryReader::NativeDestruct(){
+ if(DiaryInput && FSlateApplication::IsInitialized())FSlateApplication::Get().UnregisterInputPreProcessor(DiaryInput);
+ DiaryInput.Reset();
+ Super::NativeDestruct();
+}
+void UDiaryReader::ToggleScript(){bSimplified=!bSimplified;RefreshPage();}
+bool UDiaryReader::HandleDiaryKey(const FKeyEvent& Event){
+ const FKey Key=Event.GetKey();
+ if(Key==EKeys::Escape||Key==EKeys::E){if(!Event.IsRepeat())CloseClicked();return true;}
+ if(Key==EKeys::T){if(!Event.IsRepeat())ToggleScript();return true;}
+ if(Key==EKeys::Right||Key==EKeys::D||Key==EKeys::PageDown||Key==EKeys::SpaceBar){if(!Event.IsRepeat())NextClicked();return true;}
+ if(Key==EKeys::Left||Key==EKeys::A||Key==EKeys::PageUp){if(!Event.IsRepeat())PreviousClicked();return true;}
+ return Key==EKeys::F;
 }
 
 TSharedRef<SWidget> UDiaryReader::RebuildWidget() {
@@ -324,6 +365,7 @@ void UDiaryReader::ApplyContent(FDiaryPageWidgets& P,int32 Index) {
  if(!Diary)return;
  const bool bWritten=Index>=0&&Index<WrittenPages;
  UTexture2D* PageTex=Diary->PageTextures.IsValidIndex(Index)?Diary->PageTextures[Index]:nullptr;
+ if(bSimplified && Diary->SimplifiedPageTextures.IsValidIndex(Index) && Diary->SimplifiedPageTextures[Index])PageTex=Diary->SimplifiedPageTextures[Index];
  const bool bBaked=P.PageImage&&PageTex;
  if(P.PageImage){
   if(bBaked){P.PageImage->SetBrushFromTexture(PageTex);P.PageImage->SetVisibility(ESlateVisibility::HitTestInvisible);}
@@ -397,18 +439,19 @@ void UDiaryReader::PreviousClicked(){if(Diary)Diary->PreviousPage();SetKeyboardF
 void UDiaryReader::NextClicked(){if(Diary)Diary->NextPage();SetKeyboardFocus();}
 void UDiaryReader::CloseClicked(){if(Diary)Diary->CloseDiary();}
 FReply UDiaryReader::NativeOnPreviewKeyDown(const FGeometry& Geometry,const FKeyEvent& Event) {
- const FKey Key=Event.GetKey();
- if(Key==EKeys::Escape||Key==EKeys::E){CloseClicked();return FReply::Handled();}
- if(Key==EKeys::Right||Key==EKeys::D||Key==EKeys::PageDown||Key==EKeys::SpaceBar){if(!Event.IsRepeat())NextClicked();return FReply::Handled();}
- if(Key==EKeys::Left||Key==EKeys::A||Key==EKeys::PageUp){if(!Event.IsRepeat())PreviousClicked();return FReply::Handled();}
- if(Key==EKeys::F)return FReply::Handled();
+ if(HandleDiaryKey(Event))return FReply::Handled();
  return Super::NativeOnPreviewKeyDown(Geometry,Event);
 }
 FReply UDiaryReader::NativeOnMouseWheel(const FGeometry&,const FPointerEvent& Event) {
  if(Event.GetWheelDelta()<0)NextClicked();else if(Event.GetWheelDelta()>0)PreviousClicked();return FReply::Handled();
 }
 
-ADiaryInspection::ADiaryInspection(){PrimaryActorTick.bCanEverTick=true;SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("DiaryPosition")));}
+ADiaryInspection::ADiaryInspection(){
+ for(int32 Page=1;Page<=5;++Page){
+  ConstructorHelpers::FObjectFinder<UTexture2D> Simple(*FString::Printf(TEXT("/Game/Gameplay/Diary/Style08/T_DiarySimple_%d.T_DiarySimple_%d"),Page,Page));
+  SimplifiedPageTextures.Add(Simple.Object);
+ }
+ PrimaryActorTick.bCanEverTick=true;SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("DiaryPosition")));}
 bool ADiaryInspection::ConfigureHandwritingFont(UFont* Font,UFontFace* Face) {
  if(!Font||!Face)return false;
  Font->Modify();Font->FontCacheType=EFontCacheType::Runtime;Font->RuntimeFontSource=ERuntimeFontSource::Asset;
@@ -445,8 +488,14 @@ void ADiaryInspection::BeginPlay() {
    Viewport->AddViewportWidgetContent(Prompt.ToSharedRef(),80);
   }
 }
+bool ADiaryInspection::IsWithinInteractionRange() const {
+ if(!Controller || !Controller->GetPawn() || !DiaryActor)return false;
+ const FVector Target=InteractionBox?InteractionBox->GetComponentLocation():DiaryActor->GetActorLocation();
+ const FVector Delta=Controller->GetPawn()->GetActorLocation()-Target;
+ return Delta.SizeSquared2D()<=FMath::Square(FMath::Min(InteractionDistance,150.f)) && FMath::Abs(Delta.Z)<=150.f;
+}
 bool ADiaryInspection::IsLookingAtDiary() const {
- if(!Controller||!Controller->GetPawn()||!DiaryActor)return false;
+ if(!IsWithinInteractionRange())return false;
  FVector Start;FRotator Rotation;Controller->GetPlayerViewPoint(Start,Rotation);
  FCollisionQueryParams Params;Params.AddIgnoredActor(Controller->GetPawn());Params.AddIgnoredActor(this);
  FHitResult Hit;
@@ -463,7 +512,7 @@ void ADiaryInspection::Tick(float DeltaSeconds) {
  if(Looking&&ReopenDelay<=0&&Controller->WasInputKeyJustPressed(EKeys::E))OpenDiary();
 }
 bool ADiaryInspection::OpenDiary() {
- if(ReaderOpen||!Controller||!DiaryActor||Controller->IsLookInputIgnored()||ReopenDelay>0)return false;
+ if(ReaderOpen||!Controller||!DiaryActor||!IsWithinInteractionRange()||Controller->IsLookInputIgnored()||ReopenDelay>0)return false;
  CurrentPage=0;ReadPageMask|=1;ReaderOpen=true;
  RestoreCursor=Controller->bShowMouseCursor;
  SuppressedLook=!Controller->IsLookInputIgnored();SuppressedMove=!Controller->IsMoveInputIgnored();

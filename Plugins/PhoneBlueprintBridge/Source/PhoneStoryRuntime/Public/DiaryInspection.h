@@ -16,6 +16,7 @@ class UOverlay;
 class UImage;
 class UBorder;
 class ADiaryInspection;
+class IInputProcessor;
 
 /** Widgets of one diary sheet. Page A is the resting sheet; page B is the sheet that turns. */
 USTRUCT()
@@ -42,6 +43,10 @@ class PHONESTORYRUNTIME_API UDiaryReader : public UUserWidget {
 public:
 	UPROPERTY() TObjectPtr<ADiaryInspection> Diary;
 	virtual TSharedRef<SWidget> RebuildWidget() override;
+ virtual void NativeConstruct() override;
+ virtual void NativeDestruct() override;
+ bool HandleDiaryKey(const FKeyEvent& Event);
+ void ToggleScript();
 	virtual FReply NativeOnPreviewKeyDown(const FGeometry& Geometry,const FKeyEvent& Event) override;
 	virtual FReply NativeOnMouseWheel(const FGeometry& Geometry,const FPointerEvent& Event) override;
 	/** Snaps both sheets to the current page and cancels an in-flight turn. */
@@ -52,7 +57,9 @@ public:
 	void TickFlip(float DeltaSeconds);
 	bool IsFlipping() const { return FlipTime >= 0.f; }
 private:
-	UPROPERTY() FDiaryPageWidgets PageA;
+	TSharedPtr<IInputProcessor> DiaryInput;
+ bool bSimplified=false;
+ UPROPERTY() FDiaryPageWidgets PageA;
 	UPROPERTY() FDiaryPageWidgets PageB;
 	UPROPERTY() TObjectPtr<UButton> Previous;
 	UPROPERTY() TObjectPtr<UTextBlock> PreviousLabel;
@@ -84,12 +91,13 @@ public:
 	UPROPERTY(EditInstanceOnly,BlueprintReadWrite,Category="Diary") TObjectPtr<AActor> DiaryActor;
 	UPROPERTY(EditInstanceOnly,BlueprintReadWrite,Category="Diary") TObjectPtr<AActor> TaskManager;
 	UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Diary") FName TaskID=TEXT("L2_DiaryViewed");
-	UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Diary") float InteractionDistance=210.f;
+	UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Diary") float InteractionDistance=150.f;
 	UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Diary") TObjectPtr<UFont> HandwritingFont;
 	UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Diary") TObjectPtr<UTexture2D> PaperTexture;
 	UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Diary") TArray<TObjectPtr<USoundBase>> PageSounds;
 	/** Optional baked page textures; when six are set the reader draws these instead of the text layout. */
 	UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Diary") TArray<TObjectPtr<UTexture2D>> PageTextures;
+ UPROPERTY() TArray<TObjectPtr<UTexture2D>> SimplifiedPageTextures;
 	/** Optional realistic book underlay (shadow, leather cover, spine, page stack) drawn behind the pages. */
 	UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Diary") TObjectPtr<UTexture2D> BookBaseTexture;
 	/** Optional spiral-ring overlay drawn over the pages. */
@@ -108,6 +116,7 @@ public:
 	UFUNCTION(BlueprintCallable,Category="Diary") void PreviousPage();
 	UFUNCTION(BlueprintCallable,Category="Diary") void CloseDiary();
 	UFUNCTION(BlueprintPure,Category="Diary") bool IsLookingAtDiary() const;
+ bool IsWithinInteractionRange() const;
 	UFUNCTION(BlueprintPure,Category="Diary") FString GetPageDate() const;
 	UFUNCTION(BlueprintPure,Category="Diary") FString GetPageBody() const;
 	UFUNCTION(BlueprintCallable,Category="Diary|Setup") static bool ConfigureHandwritingFont(UFont* Font,UFontFace* Face);
