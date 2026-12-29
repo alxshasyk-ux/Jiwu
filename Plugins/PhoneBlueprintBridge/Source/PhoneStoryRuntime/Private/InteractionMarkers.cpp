@@ -1,5 +1,6 @@
 #include "InteractionMarkers.h"
 #include "DiaryInspection.h"
+#include "FourthLoopRadio.h"
 #include "EngineUtils.h"
 #include "Blueprint/GameViewportSubsystem.h"
 #include "Blueprint/WidgetLayoutLibrary.h"
@@ -51,6 +52,26 @@ namespace
 {
  constexpr double MarkerRange = 150.0; // Unreal centimetres
  constexpr float MarkerSize = 40.f;
+
+ // Inspection and broadcast targets already have their own keyboard prompts.
+ bool ShouldShowHand(AActor* Actor)
+ {
+  if (!IsValid(Actor) || Actor->IsHidden() || !Actor->GetActorEnableCollision()) return false;
+  const FName Type = Actor->GetClass()->GetFName();
+  if (Type == TEXT("BP_shuzi_C") || Type == TEXT("BP_Radio_C")) return true;
+  if (Type == TEXT("BP_Ridio_Loop4_C"))
+  {
+   for (TActorIterator<AFourthLoopRadio> It(Actor->GetWorld()); It; ++It)
+   {
+    if (It->RadioActor != Actor || !IsValid(It->LoopManager)) continue;
+    const auto* Loop = FindFProperty<FIntProperty>(It->LoopManager->GetClass(), TEXT("CurrentLoop"));
+    return Loop && Loop->GetPropertyValue_InContainer(It->LoopManager.Get()) == 4 &&
+           It->Broadcast && !It->bConsumed;
+   }
+   return false;
+  }
+  return UJiwuPromptRules::ShouldShowInteractPrompt(Actor);
+ }
 
  // Choose by local geometry, so turning a mesh cannot change its priority.
  // The door frame and the leaf can belong to the same actor.
@@ -113,7 +134,7 @@ void UInteractionMarkers::Scan(APawn* Pawn)
  for (const FOverlapResult& Hit : Hits)
  {
   AActor* Actor = Hit.GetActor();
-  if (UJiwuPromptRules::ShouldShowInteractPrompt(Actor)) Nearby.AddUnique(Actor);
+  if (ShouldShowHand(Actor)) Nearby.AddUnique(Actor);
  }
 }
 
@@ -154,7 +175,7 @@ void UInteractionMarkers::Tick(float DeltaTime)
  for (const auto& Entry : Nearby)
  {
   AActor* Actor = Entry.Get();
-  if (!UJiwuPromptRules::ShouldShowInteractPrompt(Actor)) continue;
+  if (!ShouldShowHand(Actor)) continue;
   FBox Bounds(ForceInit);
   FVector Target;
   if (!MarkerGeometry(Actor, Bounds, Target) ||
