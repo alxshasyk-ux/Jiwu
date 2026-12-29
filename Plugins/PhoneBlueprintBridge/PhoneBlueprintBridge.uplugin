@@ -13,6 +13,7 @@
 	"EngineVersion": "5.9.0",
 	"CanContainContent": false,
 	"Installed": true,
+	"EnabledByDefault": false,
 	"Modules": [
 		{
 			"Name": "PhoneStoryRuntime",

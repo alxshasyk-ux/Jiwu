@@ -6,6 +6,7 @@
 	"Plugins": [
 		{
 			"Name": "Fab",
+			"TargetAllowList": [ "Editor" ],
 			"Enabled": true
 		},
 		{

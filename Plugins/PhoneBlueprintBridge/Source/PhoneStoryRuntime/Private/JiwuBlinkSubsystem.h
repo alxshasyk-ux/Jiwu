@@ -11,6 +11,7 @@ class SJiwuEyelids;
 class SWidget;
 class UGameViewportClient;
 class UMediaPlayer;
+class UMediaTexture;
 class UUserWidget;
 
 /** One full-screen transition per game instance, including while the main menu pauses its world. */
@@ -54,6 +55,8 @@ private:
     TWeakObjectPtr<UWorld> ActiveWorld;
     TWeakObjectPtr<UUserWidget> Source;
     TWeakObjectPtr<UMediaPlayer> Media;
+    UPROPERTY(Transient)
+    TObjectPtr<UMediaTexture> FilmTexture;
     TWeakObjectPtr<UGameViewportClient> Viewport;
     TSharedPtr<SWidget> Overlay;
     TSharedPtr<SJiwuEyelids> Lids;

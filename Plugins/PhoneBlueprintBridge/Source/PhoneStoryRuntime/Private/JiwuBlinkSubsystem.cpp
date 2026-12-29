@@ -2,11 +2,13 @@
 
 #include "SJiwuEyelids.h"
 #include "Blueprint/UserWidget.h"
+#include "Components/Image.h"
 #include "Engine/GameInstance.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "MediaPlayer.h"
+#include "MediaTexture.h"
 #include "Slate/SGameLayerManager.h"
 #include "Widgets/Layout/SBackgroundBlur.h"
 #include "Widgets/SOverlay.h"
@@ -52,6 +54,24 @@ void UJiwuBlinkSubsystem::BeginIncenseBlink(UUserWidget* Playback, UMediaPlayer*
         Blink->Begin(Playback, EPhase::Enter, OnClosed);
         Blink->Media = Movie;
         Playback->SetRenderOpacity(0.f);
+        // The cooked UI material alone does not keep its external texture loaded.
+        // Register the sample sink before BP_LoopManager calls OpenSource.
+        UImage* Image = Cast<UImage>(Playback->GetWidgetFromName(TEXT("VideoImage")));
+        if (IsValid(Movie) && Image)
+        {
+            auto* Texture = NewObject<UMediaTexture>(Blink);
+            Blink->FilmTexture = Texture;
+            Texture->NewStyleOutput = true;
+            Texture->AutoClear = true;
+            Texture->ClearColor = FLinearColor::Black;
+            Texture->SetMediaPlayer(Movie);
+            Texture->UpdateResource();
+            Image->SetBrushResourceObject(Texture);
+        }
+        else
+        {
+            UE_LOG(LogTemp, Warning, TEXT("Jiwu: missing VideoImage or media player for incense playback"));
+        }
         return;
     }
     OnClosed.ExecuteIfBound();
@@ -225,6 +245,11 @@ void UJiwuBlinkSubsystem::Reset()
     Overlay.Reset();
     FocusBlur.Reset();
     Lids.Reset();
+    if (FilmTexture)
+    {
+        FilmTexture->SetMediaPlayer(nullptr);
+        FilmTexture = nullptr;
+    }
     Source.Reset();
     ActiveWorld.Reset();
     Media.Reset();
